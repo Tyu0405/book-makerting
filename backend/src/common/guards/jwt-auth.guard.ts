@@ -23,24 +23,52 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     const request = context.switchToHttp().getRequest<Request>();
 
     // CSRF check: Với các request thay đổi trạng thái (POST/PUT/PATCH/DELETE)
-    // Nếu có header Origin, phải khớp với SITE_URL cấu hình
+    // Nếu có header Origin, phải khớp ĐÚNG origin của SITE_URL cấu hình.
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
       const origin = request.headers['origin'];
       const siteUrl = this.configService.get<string>('SITE_URL');
       if (origin && siteUrl) {
+        let parsedOrigin: URL | null = null;
         try {
-          const originUrl = new URL(origin as string).origin;
-          const configuredUrl = new URL(siteUrl).origin;
-          // Cho phép nếu khớp hoặc nếu đang ở môi trường test/dev localhost
-          if (
-            originUrl !== configuredUrl &&
-            !originUrl.includes('localhost') &&
-            !originUrl.includes('127.0.0.1')
-          ) {
-            throw new ForbiddenException('Yêu cầu không hợp lệ từ nguồn gốc không tin cậy (CSRF check)');
-          }
+          parsedOrigin = new URL(origin as string);
         } catch {
-          // If URL parsing fails, ignore or check directly
+          parsedOrigin = null; // Origin không parse được -> giữ hành vi cũ: bỏ qua
+        }
+
+        if (parsedOrigin) {
+          let configuredOrigin: string | null = null;
+          try {
+            configuredOrigin = new URL(siteUrl).origin;
+          } catch {
+            configuredOrigin = null;
+          }
+
+          // Cùng origin với Host của chính request = hợp lệ. Cách này đúng bản chất
+          // CSRF và không chặn nhầm khi người dùng vào bằng www.* hay bằng IP
+          // (SITE_URL chỉ có thể ghi 1 giá trị).
+          const requestHost = request.headers['host'];
+          const sameOrigin =
+            !!requestHost && parsedOrigin.host === requestHost;
+
+          const isDev =
+            this.configService.get<string>('NODE_ENV') !== 'production';
+          const isLoopbackOrigin =
+            parsedOrigin.hostname === 'localhost' ||
+            parsedOrigin.hostname === '127.0.0.1' ||
+            parsedOrigin.hostname === '::1';
+
+          const isAllowed =
+            sameOrigin ||
+            parsedOrigin.origin === configuredOrigin ||
+            (isDev && isLoopbackOrigin);
+
+          // Ném ra NGOÀI khối try/catch: trước đây ForbiddenException bị chính
+          // catch{} nuốt mất nên kiểm tra CSRF chưa từng có tác dụng.
+          if (!isAllowed) {
+            throw new ForbiddenException(
+              'Yêu cầu không hợp lệ từ nguồn gốc không tin cậy (CSRF check)',
+            );
+          }
         }
       }
     }
