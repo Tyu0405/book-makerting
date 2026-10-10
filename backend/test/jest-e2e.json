@@ -1,0 +1,16 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)sx?$": ["ts-jest", { "tsconfig": "tsconfig.json" }]
+  },
+  "transformIgnorePatterns": [
+    "node_modules[\\\\/](?!(sanitize-html|htmlparser2|dom-serializer|entities|domhandler|domutils|domelementtype)[\\\\/])"
+  ],
+  "moduleNameMapper": {
+    "^src/(.*)$": "<rootDir>/../src/$1"
+  },
+  "testTimeout": 30000
+}
