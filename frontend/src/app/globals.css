@@ -3,6 +3,20 @@
 @theme inline {
   --font-sans: var(--font-be-vietnam);
   --font-serif: var(--font-be-vietnam);
+
+  /* Token màu: PHẢI khai báo ở đây để Tailwind v4 sinh ra các utility
+     (bg-surface, text-foreground, border-border, ...). Chỉ khai báo trong
+     `@layer base` thì class sẽ không tồn tại -> phần tử không có nền. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-brand-red: var(--brand-red);
+  --color-brand-dark: var(--brand-dark);
 }
 
 @layer base {
