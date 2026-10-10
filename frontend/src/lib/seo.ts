@@ -13,7 +13,16 @@ export const SITE_DESCRIPTION_DEFAULT =
   'Nền tảng tiếp thị và giới thiệu sách chất lượng cao, trải nghiệm 3D sống động và đánh giá chuyên sâu.';
 
 export function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, '');
+  if (process.env.NODE_ENV === 'production') {
+    // Fail loudly rather than silently emitting localhost canonical/OG/JSON-LD URLs.
+    // NEXT_PUBLIC_* is inlined at build time, so this surfaces during `next build`.
+    throw new Error(
+      'NEXT_PUBLIC_SITE_URL chưa được cấu hình — đặt biến này trước khi `npm run build` để canonical/OG/JSON-LD không trỏ sai.',
+    );
+  }
+  return 'http://localhost:3000';
 }
 
 export function constructMetadata({
