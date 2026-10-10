@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique @db.NVarChar(50)   // ADMIN | MARKETING
+  description String? @db.NVarChar(255)
+  users       User[]
+
+  @@map("Roles")
+}
+
+model User {
+  id           String    @id @default(dbgenerated("NEWID()")) @db.UniqueIdentifier
+  email        String    @unique @db.NVarChar(255)
+  passwordHash String    @map("password_hash") @db.NVarChar(255)
+  fullName     String    @map("full_name") @db.NVarChar(100)
+  roleId       Int       @map("role_id")
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLoginAt  DateTime? @map("last_login_at") @db.DateTime2
+  createdAt    DateTime  @default(now()) @map("created_at") @db.DateTime2
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.DateTime2
+
+  role     Role      @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  articles Article[]
+
+  @@index([roleId])
+  @@map("Users")
+}
+
+model Category {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.NVarChar(100)
+  slug        String  @unique @db.VarChar(120)
+  description String? @db.NVarChar(Max)
+  sortOrder   Int     @default(0) @map("sort_order")
+  books       Book[]
+
+  @@map("Categories")
+}
+
+model Book {
+  id               Int       @id @default(autoincrement())
+  title            String    @db.NVarChar(255)
+  slug             String    @unique @db.VarChar(200)
+  author           String    @db.NVarChar(150)
+  publisher        String?   @db.NVarChar(150)
+  publishYear      Int?      @map("publish_year")
+  pageCount        Int?      @map("page_count")
+  isbn             String?   @db.VarChar(20)
+  coverImage       String    @map("cover_image") @db.NVarChar(500)
+  backCoverImage   String?   @map("back_cover_image") @db.NVarChar(500)
+  model3dUrl       String?   @map("model_3d_url") @db.NVarChar(500)   // GLB, tùy chọn
+  shortDescription String    @map("short_description") @db.NVarChar(500)
+  description      String    @db.NVarChar(Max)                         // HTML đã sanitize
+  isFeatured       Boolean   @default(false) @map("is_featured")
+  status           String    @default("DRAFT") @db.VarChar(20)        // DRAFT | PUBLISHED
+  publishedAt      DateTime? @map("published_at") @db.DateTime2
+  metaTitle        String?   @map("meta_title") @db.NVarChar(200)
+  metaDescription  String?   @map("meta_description") @db.NVarChar(320)
+  categoryId       Int       @map("category_id")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.DateTime2
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.DateTime2
+
+  category Category        @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  links    AffiliateLink[]
+  images   BookImage[]
+
+  @@index([categoryId])
+  @@index([status, isFeatured])
+  @@index([status, publishedAt])
+  @@map("Books")
+}
+
+model BookImage {            // ảnh xem trước các trang sách (dùng cho hiệu ứng lật trang)
+  id        Int     @id @default(autoincrement())
+  bookId    Int     @map("book_id")
+  url       String  @db.NVarChar(500)
+  caption   String? @db.NVarChar(200)
+  sortOrder Int     @default(0) @map("sort_order")
+
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId, sortOrder])
+  @@map("BookImages")
+}
+
+model AffiliateLink {
+  id           Int     @id @default(autoincrement())
+  bookId       Int     @map("book_id")
+  platformName String  @map("platform_name") @db.NVarChar(50)   // Shopee, Tiki, Lazada, Fahasa...
+  affiliateUrl String  @map("affiliate_url") @db.NVarChar(2000) // chỉ http/https, KHÔNG trả ra API public
+  priceDisplay Int?    @map("price_display")                     // VND, giá tham khảo
+  sortOrder    Int     @default(0) @map("sort_order")
+  isActive     Boolean @default(true) @map("is_active")
+
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId])
+  @@map("AffiliateLinks")
+}
+
+model ClickEvent {           // bảng log, cố ý KHÔNG có khóa ngoại
+  id           Int      @id @default(autoincrement())
+  bookId       Int      @map("book_id")
+  linkId       Int      @map("link_id")
+  platformName String   @map("platform_name") @db.NVarChar(50)
+  ipHash       String?  @map("ip_hash") @db.VarChar(64)
+  userAgent    String?  @map("user_agent") @db.NVarChar(300)
+  referrer     String?  @db.NVarChar(500)
+  isBot        Boolean  @default(false) @map("is_bot")
+  createdAt    DateTime @default(now()) @map("created_at") @db.DateTime2
+
+  @@index([bookId, createdAt])
+  @@index([linkId])
+  @@index([createdAt])
+  @@map("ClickEvents")
+}
+
+model Article {
+  id              Int       @id @default(autoincrement())
+  title           String    @db.NVarChar(255)
+  slug            String    @unique @db.VarChar(200)
+  excerpt         String?   @db.NVarChar(500)
+  thumbnail       String    @db.NVarChar(500)
+  content         String    @db.NVarChar(Max)                    // HTML đã sanitize
+  authorId        String    @map("author_id") @db.UniqueIdentifier
+  status          String    @default("DRAFT") @db.VarChar(20)    // DRAFT | PUBLISHED
+  publishedAt     DateTime? @map("published_at") @db.DateTime2
+  metaTitle       String?   @map("meta_title") @db.NVarChar(200)
+  metaDescription String?   @map("meta_description") @db.NVarChar(320)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.DateTime2
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.DateTime2
+
+  author User @relation(fields: [authorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([status, publishedAt])
+  @@index([authorId])
+  @@map("Articles")
+}
+
+model Lead {
+  id          String    @id @default(dbgenerated("NEWID()")) @db.UniqueIdentifier
+  fullName    String    @map("full_name") @db.NVarChar(100)
+  email       String    @db.NVarChar(255)
+  phoneNumber String?   @map("phone_number") @db.VarChar(20)
+  note        String?   @db.NVarChar(2000)
+  consent     Boolean   @default(false)                          // đồng ý xử lý dữ liệu cá nhân
+  consentAt   DateTime? @map("consent_at") @db.DateTime2
+  source      String?   @db.NVarChar(255)                        // đường dẫn trang gửi form
+  bookSlug    String?   @map("book_slug") @db.VarChar(200)
+  utmSource   String?   @map("utm_source") @db.NVarChar(100)
+  utmMedium   String?   @map("utm_medium") @db.NVarChar(100)
+  utmCampaign String?   @map("utm_campaign") @db.NVarChar(100)
+  status      String    @default("NEW") @db.VarChar(20)          // NEW | CONTACTED | CLOSED
+  ipHash      String?   @map("ip_hash") @db.VarChar(64)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.DateTime2
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("Leads")
+}
+
+model Banner {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.NVarChar(150)
+  subtitle  String?  @db.NVarChar(300)
+  imageUrl  String   @map("image_url") @db.NVarChar(500)
+  linkUrl   String?  @map("link_url") @db.NVarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime2
+
+  @@map("Banners")
+}
+
+model SiteSetting {
+  key   String @id @db.VarChar(100)
+  value String @db.NVarChar(Max)
+
+  @@map("SiteSettings")
+}
