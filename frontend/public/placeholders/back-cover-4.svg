@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <rect width="600" height="900" fill="#17150F"/>
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="#B8892E" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="300" y="200" font-family="'Playfair Display', serif" font-size="26" fill="#D8B35A" text-anchor="middle">GIỚI THIỆU TÁC PHẨM</text>
+  <text x="300" y="300" font-family="'Be Vietnam Pro', sans-serif" font-size="16" fill="#F2EDE3" text-anchor="middle">Một cuốn sách thay đổi tư duy và cuộc đời bạn.</text>
+  <text x="300" y="340" font-family="'Be Vietnam Pro', sans-serif" font-size="16" fill="#F2EDE3" text-anchor="middle">Khám phá tiềm năng vô hạn của chính bạn.</text>
+  <rect x="220" y="720" width="160" height="60" fill="#FFFFFF"/>
+  <text x="300" y="755" font-family="monospace" font-size="14" fill="#000000" text-anchor="middle">ISBN 978-604-004</text>
+</svg>

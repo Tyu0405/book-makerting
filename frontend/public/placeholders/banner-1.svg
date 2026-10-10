@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4103B"/>
+      <stop offset="50%" stop-color="#231F20"/>
+      <stop offset="100%" stop-color="#0E0D0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#bg1)"/>
+  <text x="100" y="220" font-family="'Playfair Display', serif" font-size="52" font-weight="bold" fill="#FFFFFF">TÂM LÝ HỌC THÀNH CÔNG</text>
+  <text x="100" y="280" font-family="'Be Vietnam Pro', sans-serif" font-size="22" fill="#D8B35A">Tư duy thay đổi thế giới của Carol S. Dweck</text>
+</svg>

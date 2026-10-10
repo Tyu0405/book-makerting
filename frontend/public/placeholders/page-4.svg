@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850" width="600" height="850">
+  <rect width="600" height="850" fill="#FDFCF7"/>
+  <rect x="40" y="40" width="520" height="770" fill="none" stroke="#D1C7BD" stroke-width="1"/>
+  <text x="300" y="120" font-family="'Playfair Display', serif" font-size="24" fill="#231F20" text-anchor="middle">Trang xem thử 4</text>
+  <line x1="80" y1="180" x2="520" y2="180" stroke="#E5DEC9" stroke-width="2"/>
+  <line x1="80" y1="220" x2="520" y2="220" stroke="#E5DEC9" stroke-width="2"/>
+  <line x1="80" y1="260" x2="520" y2="260" stroke="#E5DEC9" stroke-width="2"/>
+  <line x1="80" y1="300" x2="520" y2="300" stroke="#E5DEC9" stroke-width="2"/>
+  <line x1="80" y1="340" x2="480" y2="340" stroke="#E5DEC9" stroke-width="2"/>
+  <text x="300" y="780" font-family="'Be Vietnam Pro', sans-serif" font-size="14" fill="#888888" text-anchor="middle">- 4 -</text>
+</svg>

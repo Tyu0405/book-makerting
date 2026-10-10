@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8892E"/>
+      <stop offset="100%" stop-color="#231F20"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#grad2)"/>
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.3"/>
+  <text x="300" y="240" font-family="'Playfair Display', serif" font-size="34" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NGHĨ GIÀU VÀ LÀM GIÀU</text>
+  <line x1="200" y1="280" x2="400" y2="280" stroke="#D8B35A" stroke-width="3"/>
+  <text x="300" y="380" font-family="'Be Vietnam Pro', sans-serif" font-size="22" fill="#F1F2F2" text-anchor="middle">Napoleon Hill</text>
+  <text x="300" y="580" font-family="'Be Vietnam Pro', sans-serif" font-size="16" fill="#F1F2F2" opacity="0.8" text-anchor="middle">Tác phẩm kinh điển chọn lọc</text>
+  <circle cx="300" cy="740" r="35" fill="none" stroke="#D8B35A" stroke-width="2"/>
+  <text x="300" y="746" font-family="'Playfair Display', serif" font-size="16" fill="#D8B35A" text-anchor="middle">BMH</text>
+</svg>
