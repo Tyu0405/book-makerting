@@ -15,6 +15,7 @@ import { constructMetadata, generateBookSchema } from '@/lib/seo';
 import { formatVND } from '@/lib/utils';
 import { BookCard, BookCardItem } from '@/components/book/BookCard';
 import { LeadForm } from '@/components/book/LeadForm';
+import { BookViewer3D } from '@/components/three/BookViewer3D';
 
 export const dynamicParams = true;
 
@@ -140,25 +141,12 @@ export default async function BookDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: 2D Cover Poster (LCP) & Interactive 3D anchor */}
           <div className="lg:col-span-5 space-y-4">
-            <div
-              id="book-viewer-container"
-              className="relative aspect-[3/4] w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-surface-muted border border-border/60 shadow-2xl group"
-            >
-              <Image
-                src={book.coverImage}
-                alt={`Bìa sách ${book.title}`}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 450px"
-                className="object-cover object-center group-hover:scale-102 transition-transform duration-500"
-              />
-
-              {book.isFeatured && (
-                <div className="absolute top-4 left-4 bg-[#D8B35A] text-[#0E0D0B] text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow">
-                  Sách Nổi Bật
-                </div>
-              )}
-            </div>
+            <BookViewer3D
+              coverImage={book.coverImage}
+              backCoverImage={book.backCoverImage}
+              model3dUrl={book.model3dUrl}
+              title={book.title}
+            />
 
             {/* Back cover & preview mini thumbs */}
             {book.images && book.images.length > 0 && (
