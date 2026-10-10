@@ -105,7 +105,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             </div>
             {article.publishedAt && (
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#B8892E]" />
+                <Calendar className="w-4 h-4 text-[#C4103B]" />
                 <span>{formatDate(article.publishedAt)}</span>
               </div>
             )}

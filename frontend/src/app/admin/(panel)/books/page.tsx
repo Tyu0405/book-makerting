@@ -64,9 +64,9 @@ export default function AdminBooksListPage() {
     queryFn: async () => {
       const params = new URLSearchParams({
         page: page.toString(),
-        limit: '10',
+        pageSize: '10',
       });
-      if (debouncedSearch) params.set('search', debouncedSearch);
+      if (debouncedSearch) params.set('q', debouncedSearch);
       if (status) params.set('status', status);
 
       const res = await fetch(`/api/admin/books?${params.toString()}`);
@@ -138,7 +138,7 @@ export default function AdminBooksListPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm theo tên sách hoặc tác giả..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
           />
         </div>
 
@@ -149,7 +149,7 @@ export default function AdminBooksListPage() {
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
           >
             <option value="">Tất cả trạng thái</option>
             <option value="PUBLISHED">Đã xuất bản (PUBLISHED)</option>
@@ -236,7 +236,7 @@ export default function AdminBooksListPage() {
 
                     <td className="py-3 px-4 text-center">
                       {book.isFeatured ? (
-                        <Sparkles className="w-4 h-4 text-[#B8892E] inline-block" />
+                        <Sparkles className="w-4 h-4 text-[#C4103B] inline-block" />
                       ) : (
                         <span className="text-foreground/30">-</span>
                       )}
@@ -260,7 +260,7 @@ export default function AdminBooksListPage() {
                         )}
                         <Link
                           href={`/admin/books/${book.id}`}
-                          className="p-1.5 rounded-lg text-[#B8892E] hover:bg-[#B8892E]/10"
+                          className="p-1.5 rounded-lg text-[#C4103B] hover:bg-[#C4103B]/10"
                           title="Chỉnh sửa"
                         >
                           <Edit2 className="w-4 h-4" />

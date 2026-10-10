@@ -38,7 +38,7 @@ export class ArticlesService {
 
   async findPublic(query: ArticleQueryDto) {
     const page = query.page ?? 1;
-    const pageSize = query.pageSize ?? 12;
+    const pageSize = query.pageSize ?? query.limit ?? 12;
     const skip = (page - 1) * pageSize;
     const now = new Date();
 
@@ -105,7 +105,7 @@ export class ArticlesService {
 
   async findAllAdmin(query: ArticleAdminQueryDto) {
     const page = query.page ?? 1;
-    const pageSize = query.pageSize ?? 12;
+    const pageSize = query.pageSize ?? query.limit ?? 12;
     const skip = (page - 1) * pageSize;
 
     const where: Prisma.ArticleWhereInput = {};

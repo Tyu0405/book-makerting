@@ -144,7 +144,7 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
             onClick={() => handleSave('DRAFT')}
             className="px-5 py-2.5 rounded-xl border border-border/60 hover:bg-black/5 dark:hover:bg-white/5 text-foreground text-xs font-semibold transition-all flex items-center gap-1.5 disabled:opacity-60"
           >
-            <Save className="w-4 h-4 text-[#B8892E]" />
+            <Save className="w-4 h-4 text-[#C4103B]" />
             <span>Lưu Nháp</span>
           </button>
 
@@ -211,7 +211,7 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Top 5 Cuốn Sách Phát Triển Bản Thân Nên Đọc..."
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -224,7 +224,7 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="top-5-cuon-sach-phat-trien-ban-than"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -237,7 +237,7 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
                 onChange={(e) =>
                   setBookId(e.target.value === '' ? '' : Number(e.target.value))
                 }
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               >
                 <option value="">-- Không gắn kèm sách --</option>
                 {books.map((b) => (
@@ -292,7 +292,7 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
                 value={metaTitle}
                 onChange={(e) => setMetaTitle(e.target.value)}
                 placeholder="Tiêu đề hiển thị trên thanh tìm kiếm..."
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -305,7 +305,7 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
                 value={metaDescription}
                 onChange={(e) => setMetaDescription(e.target.value)}
                 placeholder="Tóm tắt ngắn gọn bài viết để thu hút click từ Google..."
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E] resize-none"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B] resize-none"
               />
             </div>
           </div>

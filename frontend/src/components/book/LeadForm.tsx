@@ -99,10 +99,10 @@ export function LeadForm({
     <div className="rounded-3xl bg-[#231F20] text-white p-8 md:p-12 border-2 border-[#C4103B]/30 shadow-2xl relative overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#C4103B]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#B8892E]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#C4103B]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-xl mx-auto text-center space-y-3 mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C4103B]/20 text-[#D8B35A] text-xs font-semibold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C4103B]/20 text-[#F05A78] text-xs font-semibold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Tư Vấn Miễn Phí</span>
         </div>
@@ -114,7 +114,7 @@ export function LeadForm({
 
       {success ? (
         <div className="relative z-10 max-w-md mx-auto text-center p-8 rounded-2xl bg-white/5 border border-white/10 space-y-4 animate-in fade-in zoom-in-95 duration-300">
-          <CheckCircle2 className="w-16 h-16 text-[#D8B35A] mx-auto" />
+          <CheckCircle2 className="w-16 h-16 text-[#F05A78] mx-auto" />
           <h4 className="font-serif font-bold text-xl text-white">Gửi Thông Tin Thành Công!</h4>
           <p className="text-sm text-[#F1F2F2]/80 leading-relaxed">
             Cảm ơn bạn đã quan tâm. Đội ngũ Book Marketing Hub sẽ liên hệ tư vấn sớm nhất cho bạn.
@@ -215,7 +215,7 @@ export function LeadForm({
                 <Link
                   href="/chinh-sach-bao-mat"
                   target="_blank"
-                  className="text-[#D8B35A] underline hover:text-white"
+                  className="text-[#F05A78] underline hover:text-white"
                 >
                   Chính sách bảo mật (Nghị định 13/2023/NĐ-CP)
                 </Link>

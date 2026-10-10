@@ -118,7 +118,7 @@ export default function AdminSettingsPage() {
           {/* General info */}
           <div className="p-6 md:p-8 rounded-3xl bg-surface border border-border/50 shadow-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/40 pb-3">
-              <Globe className="w-5 h-5 text-[#B8892E]" />
+              <Globe className="w-5 h-5 text-[#C4103B]" />
               <h3 className="font-serif font-bold text-base text-foreground">
                 Thông Tin Thương Hiệu &amp; Liên Hệ
               </h3>
@@ -134,7 +134,7 @@ export default function AdminSettingsPage() {
                   value={settings['site_name'] || ''}
                   onChange={(e) => handleChange('site_name', e.target.value)}
                   placeholder="Book Marketing Hub"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -147,7 +147,7 @@ export default function AdminSettingsPage() {
                   value={settings['contact_email'] || ''}
                   onChange={(e) => handleChange('contact_email', e.target.value)}
                   placeholder="contact@bookmarketing.vn"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -160,7 +160,7 @@ export default function AdminSettingsPage() {
                   value={settings['hotline'] || ''}
                   onChange={(e) => handleChange('hotline', e.target.value)}
                   placeholder="0988 123 456"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -173,7 +173,7 @@ export default function AdminSettingsPage() {
                   value={settings['address'] || ''}
                   onChange={(e) => handleChange('address', e.target.value)}
                   placeholder="Hà Nội, Việt Nam"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function AdminSettingsPage() {
           {/* Social links */}
           <div className="p-6 md:p-8 rounded-3xl bg-surface border border-border/50 shadow-sm space-y-6">
             <div className="flex items-center gap-2 border-b border-border/40 pb-3">
-              <Share2 className="w-5 h-5 text-[#B8892E]" />
+              <Share2 className="w-5 h-5 text-[#C4103B]" />
               <h3 className="font-serif font-bold text-base text-foreground">
                 Liên Kết Mạng Xã Hội
               </h3>
@@ -198,7 +198,7 @@ export default function AdminSettingsPage() {
                   value={settings['facebook_url'] || ''}
                   onChange={(e) => handleChange('facebook_url', e.target.value)}
                   placeholder="https://facebook.com/bookmarketinghub"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -211,7 +211,7 @@ export default function AdminSettingsPage() {
                   value={settings['tiktok_url'] || ''}
                   onChange={(e) => handleChange('tiktok_url', e.target.value)}
                   placeholder="https://tiktok.com/@bookmarketinghub"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -224,7 +224,7 @@ export default function AdminSettingsPage() {
                   value={settings['youtube_url'] || ''}
                   onChange={(e) => handleChange('youtube_url', e.target.value)}
                   placeholder="https://youtube.com/@bookmarketinghub"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
             </div>

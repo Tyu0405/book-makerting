@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-12 text-left">
       {/* Header */}
       <div className="space-y-4 border-b border-border/40 pb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B8892E]/10 text-[#B8892E] text-xs font-semibold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C4103B]/10 text-[#C4103B] text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Tuân Thủ Pháp Luật Việt Nam</span>
         </div>
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 2 */}
         <section className="space-y-3">
           <h2 className="font-serif font-bold text-xl md:text-2xl text-foreground flex items-center gap-2">
-            <Eye className="w-5 h-5 text-[#B8892E]" />
+            <Eye className="w-5 h-5 text-[#C4103B]" />
             <span>2. Mục đích xử lý dữ liệu cá nhân</span>
           </h2>
           <p>
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 4 */}
         <section className="space-y-3">
           <h2 className="font-serif font-bold text-xl md:text-2xl text-foreground flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-[#D8B35A]" />
+            <CheckCircle2 className="w-5 h-5 text-[#C4103B]" />
             <span>4. Quyền của chủ thể dữ liệu (theo Nghị định 13)</span>
           </h2>
           <p>
@@ -120,8 +120,8 @@ export default function PrivacyPolicyPage() {
             Mọi yêu cầu thực hiện quyền của chủ thể dữ liệu hoặc giải đáp thắc mắc về chính sách bảo mật, xin vui lòng gửi email về:
           </p>
           <div className="p-4 rounded-xl bg-[#231F20] text-white text-sm space-y-1">
-            <p className="font-bold text-[#D8B35A]">Bộ Phận Tiếp Nhận &amp; Bảo Vệ Dữ Liệu Cá Nhân</p>
-            <p>Hòm thư: <a href="mailto:privacy@bookmarketing.vn" className="underline hover:text-[#D8B35A]">privacy@bookmarketing.vn</a></p>
+            <p className="font-bold text-[#F05A78]">Bộ Phận Tiếp Nhận &amp; Bảo Vệ Dữ Liệu Cá Nhân</p>
+            <p>Hòm thư: <a href="mailto:privacy@bookmarketing.vn" className="underline hover:text-[#F05A78]">privacy@bookmarketing.vn</a></p>
             <p>Thời gian xử lý yêu cầu: Không quá 72 giờ kể từ khi tiếp nhận.</p>
           </div>
         </section>

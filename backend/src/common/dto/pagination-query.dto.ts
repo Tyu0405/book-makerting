@@ -16,7 +16,21 @@ export class PaginationQueryDto {
   @IsInt()
   @Min(1)
   @Max(50)
-  pageSize?: number = 12;
+  pageSize?: number;
+
+  @ApiPropertyOptional({
+    default: 12,
+    minimum: 1,
+    maximum: 50,
+    deprecated: true,
+    description: 'Alias tương thích ngược của pageSize',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  limit?: number;
 }
 
 export interface PaginatedResult<T> {

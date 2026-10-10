@@ -1,17 +1,22 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-be-vietnam);
+  --font-serif: var(--font-be-vietnam);
+}
+
 @layer base {
   :root {
-    --background: #FBF8F1;
-    --foreground: #14110F;
+    --background: #F8F5EF;
+    --foreground: #211F20;
     --surface: #FFFFFF;
-    --surface-muted: #F1F2F2;
-    --primary: #B8892E;
+    --surface-muted: #F1EDE6;
+    --primary: #C4103B;
     --primary-foreground: #FFFFFF;
     --brand-red: #C4103B;
-    --brand-dark: #231F20;
-    --border: rgba(20, 17, 15, 0.12);
-    --ring: #B8892E;
+    --brand-dark: #211F20;
+    --border: rgba(33, 31, 32, 0.12);
+    --ring: #C4103B;
     --radius: 12px;
   }
 
@@ -20,12 +25,12 @@
     --foreground: #F2EDE3;
     --surface: #17150F;
     --surface-muted: #201D17;
-    --primary: #D8B35A;
+    --primary: #E3345D;
     --primary-foreground: #0E0D0B;
     --brand-red: #C4103B;
-    --brand-dark: #231F20;
+    --brand-dark: #211F20;
     --border: rgba(242, 237, 227, 0.12);
-    --ring: #D8B35A;
+    --ring: #E3345D;
   }
 
   body {
@@ -33,6 +38,7 @@
     color: var(--foreground);
     min-height: 100vh;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: var(--font-be-vietnam), sans-serif;
   }
 }
 
@@ -48,4 +54,9 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+::selection {
+  background: rgba(196, 16, 59, 0.18);
+  color: #9F0D30;
 }

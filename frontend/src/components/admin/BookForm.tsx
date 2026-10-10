@@ -65,6 +65,9 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
   const [loadingCategories, setLoadingCategories] = React.useState(true);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [activeGalleryUrl, setActiveGalleryUrl] = React.useState(
+    initialData?.coverImage || '',
+  );
 
   const [form, setForm] = React.useState<BookFormData>({
     title: initialData?.title || '',
@@ -142,12 +145,15 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
       links: form.links
         .filter((l) => l.platformName && l.affiliateUrl)
         .map((l, idx) => ({
-          ...l,
+          platformName: l.platformName,
+          affiliateUrl: l.affiliateUrl,
+          isActive: l.isActive,
           sortOrder: idx + 1,
           priceDisplay: l.priceDisplay === '' ? undefined : Number(l.priceDisplay),
         })),
       images: form.images.map((img, idx) => ({
-        ...img,
+        url: img.url,
+        caption: img.caption,
         sortOrder: idx + 1,
       })),
     };
@@ -208,13 +214,17 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
         { url, caption: '', sortOrder: prev.images.length + 1 },
       ],
     }));
+    setActiveGalleryUrl(url);
   };
 
   const removePreviewImage = (index: number) => {
-    setForm((prev) => ({
-      ...prev,
-      images: prev.images.filter((_, idx) => idx !== index),
-    }));
+    const images = form.images
+      .filter((_, idx) => idx !== index)
+      .map((image, idx) => ({ ...image, sortOrder: idx + 1 }));
+    if (form.images[index]?.url === activeGalleryUrl) {
+      setActiveGalleryUrl(images[0]?.url || form.coverImage);
+    }
+    setForm((prev) => ({ ...prev, images }));
   };
 
   return (
@@ -237,7 +247,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
             onClick={() => handleSave('DRAFT')}
             className="px-5 py-2.5 rounded-xl border border-border/60 hover:bg-black/5 dark:hover:bg-white/5 text-foreground text-xs font-semibold transition-all flex items-center gap-1.5 disabled:opacity-60"
           >
-            <Save className="w-4 h-4 text-[#B8892E]" />
+            <Save className="w-4 h-4 text-[#C4103B]" />
             <span>Lưu Nháp</span>
           </button>
 
@@ -306,7 +316,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="Tâm Lý Học Thành Công (Mindset)"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -319,7 +329,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 value={form.author}
                 onChange={(e) => setForm({ ...form, author: e.target.value })}
                 placeholder="Carol S. Dweck"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -332,7 +342,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
                 placeholder="tam-ly-hoc-thanh-cong"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -346,7 +356,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                   setForm({ ...form, categoryId: Number(e.target.value) })
                 }
                 disabled={loadingCategories}
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -365,7 +375,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 value={form.publisher}
                 onChange={(e) => setForm({ ...form, publisher: e.target.value })}
                 placeholder="NXB Trẻ"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -384,7 +394,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                     })
                   }
                   placeholder="2023"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -402,7 +412,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                     })
                   }
                   placeholder="420"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
             </div>
@@ -416,7 +426,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 value={form.isbn}
                 onChange={(e) => setForm({ ...form, isbn: e.target.value })}
                 placeholder="978-604-1-20001-1"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -446,7 +456,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 setForm({ ...form, shortDescription: e.target.value })
               }
               placeholder="Cuốn sách mang đến góc nhìn đột phá về tư duy cố định và tư duy phát triển..."
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E] resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B] resize-none"
             />
           </div>
         </div>
@@ -482,7 +492,10 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
               <MediaUploader
                 folder="books"
                 value={form.coverImage}
-                onChange={(url) => setForm({ ...form, coverImage: url })}
+                onChange={(url) => {
+                  setForm((prev) => ({ ...prev, coverImage: url }));
+                  setActiveGalleryUrl(url);
+                }}
                 label="Tải lên ảnh bìa trước"
               />
             </div>
@@ -513,60 +526,121 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
             />
           </div>
 
-          {/* Sample pages previews */}
+          {/* Book image gallery */}
           <div className="space-y-4 border-t border-border/40 pt-6">
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="font-serif font-bold text-base text-foreground">
-                  Ảnh Xem Thử Các Trang Sách (Preview Images)
+                  Thư viện ảnh sách
                 </h4>
                 <p className="text-xs text-foreground/60">
-                  Dùng cho hiệu ứng lật trang và thư viện ảnh minh họa.
+                  Tải lên nhiều ảnh cùng lúc. Ảnh bìa trước và tối đa 20 ảnh xem thử.
                 </p>
               </div>
 
               <MediaUploader
                 folder="books"
                 onChange={addPreviewImage}
-                label="Thêm trang xem thử"
+                multiple
+                maxFiles={20 - form.images.length}
+                label="Thêm nhiều ảnh"
               />
             </div>
 
             {form.images.length === 0 ? (
-              <p className="text-xs text-foreground/50 italic py-2">
-                Chưa có ảnh xem thử nào.
-              </p>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-                {form.images.map((img, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3 rounded-2xl bg-surface-muted border border-border/50 space-y-2 relative group"
-                  >
-                    <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-white">
-                      <img src={img.url} alt="Preview" className="w-full h-full object-cover" />
-                    </div>
-                    <input
-                      type="text"
-                      placeholder="Chú thích trang..."
-                      value={img.caption}
-                      onChange={(e) => {
-                        const newImages = [...form.images];
-                        newImages[idx].caption = e.target.value;
-                        setForm({ ...form, images: newImages });
-                      }}
-                      className="w-full px-2 py-1 text-xs rounded bg-surface border border-border/40 text-foreground"
+              <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-6 pt-2">
+                <div className="relative aspect-[3/4] max-h-[28rem] rounded-xl overflow-hidden bg-surface-muted border border-border/50">
+                  {form.coverImage && (
+                    <img
+                      src={form.coverImage}
+                      alt="Ảnh bìa trước"
+                      className="w-full h-full object-contain"
                     />
-                    <button
-                      type="button"
-                      onClick={() => removePreviewImage(idx)}
-                      className="absolute top-4 right-4 p-1.5 rounded-full bg-red-500 text-white opacity-0 group-hover:opacity-100 transition-opacity shadow"
-                      title="Xóa ảnh"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                  )}
+                </div>
+                <p className="text-xs text-foreground/50 italic py-2">
+                  Chưa có ảnh xem thử nào. Tải lên nhiều ảnh để tạo thư viện ảnh sách.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-6 pt-2">
+                <div className="rounded-2xl bg-surface-muted border border-border/50 p-3">
+                  <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-white">
+                    {(activeGalleryUrl || form.coverImage) && (
+                      <img
+                        src={activeGalleryUrl || form.coverImage}
+                        alt="Ảnh sách đang xem"
+                        className="w-full h-full object-contain"
+                      />
+                    )}
                   </div>
-                ))}
+                  <p className="text-xs text-center text-foreground/60 mt-2">
+                    {activeGalleryUrl === form.coverImage ? 'Ảnh bìa trước' : 'Ảnh xem thử'}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex gap-3 overflow-x-auto pb-2">
+                    {[{ url: form.coverImage, caption: 'Ảnh bìa trước' }, ...form.images]
+                      .filter((image) => image.url)
+                      .map((image, idx) => (
+                        <button
+                          key={`${image.url}-${idx}`}
+                          type="button"
+                          onClick={() => setActiveGalleryUrl(image.url)}
+                          aria-label={`Xem ${image.caption || `ảnh ${idx}`}`}
+                          className={`relative w-16 h-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${
+                            activeGalleryUrl === image.url
+                              ? 'border-[#C4103B]'
+                              : 'border-border/50 hover:border-[#C4103B]/50'
+                          }`}
+                        >
+                          <img src={image.url} alt="" className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {form.images.map((img, idx) => (
+                      <div
+                        key={`${img.url}-${idx}`}
+                        className="p-2 rounded-xl bg-surface-muted border border-border/50 space-y-2 relative group"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveGalleryUrl(img.url)}
+                          className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-white"
+                          aria-label={`Xem ảnh ${idx + 1}`}
+                        >
+                          <img src={img.url} alt="" className="w-full h-full object-cover" />
+                        </button>
+                        <input
+                          type="text"
+                          placeholder="Chú thích ảnh..."
+                          value={img.caption}
+                          onChange={(e) => {
+                            const images = form.images.map((image, imageIdx) =>
+                              imageIdx === idx
+                                ? { ...image, caption: e.target.value }
+                                : image,
+                            );
+                            setForm({ ...form, images });
+                          }}
+                          className="w-full px-2 py-1 text-xs rounded bg-surface border border-border/40 text-foreground"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removePreviewImage(idx)}
+                          className="absolute top-3 right-3 p-1.5 rounded-full bg-red-500 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity shadow"
+                          title="Xóa ảnh"
+                          aria-label={`Xóa ảnh ${idx + 1}`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -696,7 +770,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                 value={form.metaTitle}
                 onChange={(e) => setForm({ ...form, metaTitle: e.target.value })}
                 placeholder="Tâm Lý Học Thành Công - Carol S. Dweck | Review & Mua Sách"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
             </div>
 
@@ -711,7 +785,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
                   setForm({ ...form, metaDescription: e.target.value })
                 }
                 placeholder="Đọc review sách Tâm Lý Học Thành Công và đặt mua sách chính hãng giá ưu đãi..."
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E] resize-none"
+                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B] resize-none"
               />
             </div>
           </div>

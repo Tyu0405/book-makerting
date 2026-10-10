@@ -2,7 +2,8 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { BookOpen, Lock, Mail, AlertCircle, Loader2 } from 'lucide-react';
+import { Lock, Mail, AlertCircle, Loader2 } from 'lucide-react';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -43,8 +44,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <div className="w-full max-w-md p-8 md:p-10 rounded-3xl bg-surface border border-border/50 shadow-2xl space-y-8">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#231F20] dark:bg-white/10 text-[#D8B35A] flex items-center justify-center mx-auto shadow-md">
-            <BookOpen className="w-6 h-6" />
+          <div className="mx-auto inline-flex rounded-xl bg-[#211F20] px-4 py-2">
+            <BrandLogo className="h-auto w-[165px]" />
           </div>
           <h1 className="font-serif font-bold text-2xl md:text-3xl text-foreground">
             Đăng Nhập Quản Trị
@@ -74,7 +75,7 @@ export default function AdminLoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="admin"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E] transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B] transition-all"
               />
             </div>
           </div>
@@ -91,7 +92,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E] transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B] transition-all"
               />
             </div>
           </div>

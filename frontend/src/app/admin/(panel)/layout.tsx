@@ -19,6 +19,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 interface CurrentUserData {
   id: string;
@@ -118,13 +119,10 @@ export default function AdminPanelLayout({
         <div className="p-6 space-y-6">
           {/* Logo & Close Button */}
           <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#C4103B] text-white flex items-center justify-center font-bold">
-                BM
+            <Link href="/" aria-label="Mindset - Trang chủ" className="block">
+              <div className="rounded-lg bg-[#211F20] px-3 py-2">
+                <BrandLogo className="h-auto w-[150px]" />
               </div>
-              <span className="font-serif font-bold text-lg text-foreground">
-                Quản Trị Hub
-              </span>
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
@@ -141,7 +139,7 @@ export default function AdminPanelLayout({
                 {user.fullName}
               </p>
               <div className="flex items-center gap-1.5 text-[10px] text-foreground/60 uppercase font-mono tracking-wider">
-                <Shield className="w-3 h-3 text-[#B8892E]" />
+                <Shield className="w-3 h-3 text-[#C4103B]" />
                 <span>{userRole}</span>
               </div>
             </div>

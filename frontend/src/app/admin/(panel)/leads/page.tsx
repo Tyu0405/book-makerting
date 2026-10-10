@@ -49,7 +49,7 @@ export default function AdminLeadsPage() {
     queryFn: async () => {
       const params = new URLSearchParams({
         page: page.toString(),
-        limit: '15',
+        pageSize: '15',
       });
       if (status) params.set('status', status);
 
@@ -148,7 +148,7 @@ export default function AdminLeadsPage() {
             setStatus(e.target.value);
             setPage(1);
           }}
-          className="px-3.5 py-2 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+          className="px-3.5 py-2 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
         >
           <option value="">Tất cả trạng thái</option>
           <option value="NEW">Mới nhận (NEW)</option>
@@ -192,7 +192,7 @@ export default function AdminLeadsPage() {
                   <tr key={lead.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
-                        <User className="w-4 h-4 text-[#B8892E] shrink-0" />
+                        <User className="w-4 h-4 text-[#C4103B] shrink-0" />
                         <span className="font-semibold text-foreground">{lead.fullName}</span>
                       </div>
                     </td>

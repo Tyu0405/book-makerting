@@ -42,7 +42,7 @@ export default function AboutPage() {
         </div>
 
         <div className="p-8 rounded-3xl bg-surface border border-border/50 shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#231F20] dark:bg-white/10 text-[#D8B35A] flex items-center justify-center shadow-md">
+          <div className="w-12 h-12 rounded-2xl bg-[#211F20] dark:bg-white/10 text-white flex items-center justify-center shadow-md">
             <Compass className="w-6 h-6" />
           </div>
           <h2 className="font-serif font-bold text-2xl text-foreground">Tầm Nhìn</h2>
@@ -55,7 +55,7 @@ export default function AboutPage() {
       {/* Core Values */}
       <div className="p-8 md:p-10 rounded-3xl bg-surface border border-border/50 shadow-sm space-y-6">
         <h2 className="font-serif font-bold text-2xl text-foreground flex items-center gap-2">
-          <Award className="w-6 h-6 text-[#B8892E]" />
+          <Award className="w-6 h-6 text-[#C4103B]" />
           <span>Giá Trị Cốt Lõi</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">

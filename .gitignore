@@ -40,5 +40,5 @@ Thumbs.db
 *.swo
 
 # Local uploads
-uploads/
+/uploads/
 backend/uploads/

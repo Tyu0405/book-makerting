@@ -183,7 +183,7 @@ export default async function BookDetailPage({ params }: PageProps) {
               </h1>
               <p className="text-base text-foreground/80 mt-2 font-medium">
                 Tác giả:{' '}
-                <span className="text-[#B8892E] dark:text-[#D8B35A]">
+                <span className="text-[#C4103B]">
                   {book.author}
                 </span>
               </p>
@@ -260,7 +260,7 @@ export default async function BookDetailPage({ params }: PageProps) {
                       className="group flex items-center justify-between p-4 rounded-xl bg-[#231F20] dark:bg-[#17150F] hover:bg-[#C4103B] text-white transition-all duration-300 shadow-md hover:shadow-xl hover:scale-[1.02]"
                     >
                       <div className="text-left">
-                        <span className="text-xs uppercase tracking-wider text-[#D8B35A] font-semibold block group-hover:text-white">
+                        <span className="text-xs uppercase tracking-wider text-white/70 font-semibold block group-hover:text-white">
                           Mua tại {link.platformName}
                         </span>
                         {link.priceDisplay ? (

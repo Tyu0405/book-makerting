@@ -189,7 +189,7 @@ export default function AdminCategoriesPage() {
                   <tr key={cat.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4 font-semibold text-foreground">
                       <div className="flex items-center gap-2">
-                        <FolderTree className="w-4 h-4 text-[#B8892E] shrink-0" />
+                        <FolderTree className="w-4 h-4 text-[#C4103B] shrink-0" />
                         <span>{cat.name}</span>
                       </div>
                     </td>
@@ -215,7 +215,7 @@ export default function AdminCategoriesPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(cat)}
-                          className="p-1.5 rounded-lg text-[#B8892E] hover:bg-[#B8892E]/10"
+                          className="p-1.5 rounded-lg text-[#C4103B] hover:bg-[#C4103B]/10"
                           title="Chỉnh sửa danh mục"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -272,7 +272,7 @@ export default function AdminCategoriesPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Kinh Doanh & Khởi Nghiệp"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -285,7 +285,7 @@ export default function AdminCategoriesPage() {
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="kinh-doanh-khoi-nghiep"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -298,7 +298,7 @@ export default function AdminCategoriesPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Tuyển tập các tác phẩm kinh tế, đầu tư và khởi nghiệp..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E] resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B] resize-none"
                 />
               </div>
 
@@ -310,7 +310,7 @@ export default function AdminCategoriesPage() {
                   type="number"
                   value={sortOrder}
                   onChange={(e) => setSortOrder(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
             </div>

@@ -81,7 +81,13 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     // Serve static uploads for local storage driver
     consumer
-      .apply(expressStatic(path.resolve(process.cwd(), 'uploads')))
+      .apply(
+        expressStatic(path.resolve(process.cwd(), 'uploads'), {
+          setHeaders: (res) => {
+            res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+          },
+        }),
+      )
       .forRoutes('/uploads');
 
     // Request Logging Middleware: method path status ms

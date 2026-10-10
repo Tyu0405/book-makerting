@@ -63,7 +63,7 @@ export function BookSearchFilter({
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Tìm tên sách, tác giả..."
-          className="w-full pl-12 pr-10 py-3.5 rounded-full bg-surface border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#B8892E] shadow-sm transition-all"
+          className="w-full pl-12 pr-10 py-3.5 rounded-full bg-surface border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B] shadow-sm transition-all"
         />
         {searchTerm && (
           <button

@@ -65,9 +65,9 @@ export default function AdminArticlesListPage() {
     queryFn: async () => {
       const params = new URLSearchParams({
         page: page.toString(),
-        limit: '10',
+        pageSize: '10',
       });
-      if (debouncedSearch) params.set('search', debouncedSearch);
+      if (debouncedSearch) params.set('q', debouncedSearch);
       if (status) params.set('status', status);
 
       const res = await fetch(`/api/admin/articles?${params.toString()}`);
@@ -138,7 +138,7 @@ export default function AdminArticlesListPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm theo tiêu đề bài viết..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
           />
         </div>
 
@@ -149,7 +149,7 @@ export default function AdminArticlesListPage() {
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
           >
             <option value="">Tất cả trạng thái</option>
             <option value="PUBLISHED">Đã xuất bản (PUBLISHED)</option>
@@ -192,7 +192,7 @@ export default function AdminArticlesListPage() {
                   <tr key={art.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4 font-semibold text-foreground max-w-sm">
                       <div className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-[#B8892E] shrink-0" />
+                        <FileText className="w-4 h-4 text-[#C4103B] shrink-0" />
                         <span className="line-clamp-1">{art.title}</span>
                       </div>
                     </td>
@@ -243,7 +243,7 @@ export default function AdminArticlesListPage() {
                         )}
                         <Link
                           href={`/admin/articles/${art.id}`}
-                          className="p-1.5 rounded-lg text-[#B8892E] hover:bg-[#B8892E]/10"
+                          className="p-1.5 rounded-lg text-[#C4103B] hover:bg-[#C4103B]/10"
                           title="Chỉnh sửa bài viết"
                         >
                           <Edit2 className="w-4 h-4" />

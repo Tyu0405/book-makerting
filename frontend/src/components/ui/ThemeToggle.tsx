@@ -24,9 +24,9 @@ export function ThemeToggle() {
       title="Chuyển chế độ sáng/tối"
     >
       {theme === 'dark' ? (
-        <Sun className="w-5 h-5 text-[#D8B35A]" />
+        <Sun className="w-5 h-5 text-[#F05A78]" />
       ) : (
-        <Moon className="w-5 h-5 text-[#B8892E]" />
+        <Moon className="w-5 h-5 text-[#C4103B]" />
       )}
     </button>
   );

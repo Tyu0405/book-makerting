@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
           <p className="font-serif font-bold text-3xl text-foreground">
             {data.totalBooks}
           </p>
-          <Link href="/admin/books" className="text-[11px] text-[#B8892E] hover:underline block pt-1">
+          <Link href="/admin/books" className="text-[11px] text-[#C4103B] hover:underline block pt-1">
             Quản lý sách &rarr;
           </Link>
         </div>
@@ -92,12 +92,12 @@ export default function AdminDashboardPage() {
         <div className="p-6 rounded-2xl bg-surface border border-border/50 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-foreground/60 text-xs">
             <span>Bài viết &amp; Review</span>
-            <FileText className="w-4 h-4 text-[#B8892E]" />
+            <FileText className="w-4 h-4 text-[#C4103B]" />
           </div>
           <p className="font-serif font-bold text-3xl text-foreground">
             {data.totalArticles}
           </p>
-          <Link href="/admin/articles" className="text-[11px] text-[#B8892E] hover:underline block pt-1">
+          <Link href="/admin/articles" className="text-[11px] text-[#C4103B] hover:underline block pt-1">
             Xem bài viết &rarr;
           </Link>
         </div>
@@ -110,7 +110,7 @@ export default function AdminDashboardPage() {
           <p className="font-serif font-bold text-3xl text-emerald-600 dark:text-emerald-400">
             {data.newLeads}
           </p>
-          <Link href="/admin/leads" className="text-[11px] text-[#B8892E] hover:underline block pt-1">
+          <Link href="/admin/leads" className="text-[11px] text-[#C4103B] hover:underline block pt-1">
             Xử lý leads mới &rarr;
           </Link>
         </div>
@@ -210,7 +210,7 @@ export default function AdminDashboardPage() {
         {/* Top Platforms */}
         <div className="lg:col-span-4 p-6 md:p-8 rounded-3xl bg-surface border border-border/50 shadow-sm space-y-4">
           <div className="flex items-center gap-2 border-b border-border/40 pb-3">
-            <Store className="w-5 h-5 text-[#B8892E]" />
+            <Store className="w-5 h-5 text-[#C4103B]" />
             <h2 className="font-serif font-bold text-lg text-foreground">
               Phân Phối Theo Nền Tảng
             </h2>

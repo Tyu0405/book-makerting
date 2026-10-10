@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { BookOpen, ShieldCheck, Mail, Phone, Facebook } from 'lucide-react';
+import { ShieldCheck, Mail, Phone, Facebook } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   settings?: Record<string, string>;
@@ -20,20 +21,15 @@ export function Footer({ settings }: FooterProps) {
     'Lưu ý: Chúng tôi có thể nhận hoa hồng từ các đối tác liên kết (Shopee, Tiki, Fahasa...) khi bạn nhấn mua qua liên kết giới thiệu trên trang web này mà không làm tăng giá mua của bạn.';
 
   return (
-    <footer className="border-t border-border/40 bg-[#231F20] text-[#F1F2F2] transition-colors">
+    <footer className="border-t border-white/10 bg-[#211F20] text-white transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-lg bg-[#C4103B] flex items-center justify-center">
-                <BookOpen className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-serif font-bold text-xl text-white">
-                {siteName}
-              </span>
+            <Link href="/" aria-label={`${siteName} - Trang chủ`} className="inline-flex">
+              <BrandLogo className="h-auto w-[160px]" />
             </Link>
-            <p className="text-sm text-[#F1F2F2]/70 leading-relaxed">{tagline}</p>
+            <p className="text-sm text-white/65 leading-relaxed">{tagline}</p>
             <div className="flex items-center gap-3 pt-2">
               <a
                 href={facebookUrl}
@@ -49,10 +45,10 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h3 className="font-serif font-semibold text-[#D8B35A] tracking-wider text-sm uppercase">
+            <h3 className="font-sans font-semibold text-[#F05A78] tracking-wider text-sm uppercase">
               Khám Phá
             </h3>
-            <ul className="space-y-2 text-sm text-[#F1F2F2]/80">
+            <ul className="space-y-2 text-sm text-white/75">
               <li>
                 <Link href="/sach" className="hover:text-[#C4103B] transition-colors">
                   Tất cả sách
@@ -87,10 +83,10 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Navigation & Policies */}
           <div className="space-y-3">
-            <h3 className="font-serif font-semibold text-[#D8B35A] tracking-wider text-sm uppercase">
+            <h3 className="font-sans font-semibold text-[#F05A78] tracking-wider text-sm uppercase">
               Thông Tin &amp; Pháp Lý
             </h3>
-            <ul className="space-y-2 text-sm text-[#F1F2F2]/80">
+            <ul className="space-y-2 text-sm text-white/75">
               <li>
                 <Link href="/blog" className="hover:text-[#C4103B] transition-colors">
                   Góc bài viết &amp; Review
@@ -109,7 +105,7 @@ export function Footer({ settings }: FooterProps) {
                   href="/chinh-sach-bao-mat"
                   className="hover:text-[#C4103B] transition-colors flex items-center gap-1.5"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#D8B35A]" />
+                  <ShieldCheck className="w-4 h-4 text-[#F05A78]" />
                   <span>Chính sách bảo mật (NĐ 13)</span>
                 </Link>
               </li>
@@ -126,12 +122,12 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Contact Details */}
           <div className="space-y-3">
-            <h3 className="font-serif font-semibold text-[#D8B35A] tracking-wider text-sm uppercase">
+            <h3 className="font-sans font-semibold text-[#F05A78] tracking-wider text-sm uppercase">
               Liên Hệ
             </h3>
-            <div className="space-y-2 text-sm text-[#F1F2F2]/80">
+            <div className="space-y-2 text-sm text-white/75">
               <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#D8B35A]" />
+                <Mail className="w-4 h-4 text-[#F05A78]" />
                 <a
                   href={`mailto:${contactEmail}`}
                   className="hover:underline hover:text-white"
@@ -140,7 +136,7 @@ export function Footer({ settings }: FooterProps) {
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#D8B35A]" />
+                <Phone className="w-4 h-4 text-[#F05A78]" />
                 <a
                   href={`tel:${contactPhone}`}
                   className="hover:underline hover:text-white"
@@ -148,7 +144,7 @@ export function Footer({ settings }: FooterProps) {
                   {contactPhone}
                 </a>
               </p>
-              <p className="text-xs text-[#F1F2F2]/60 pt-2">
+              <p className="text-xs text-white/50 pt-2">
                 Thời gian hỗ trợ: 8:00 - 21:00 hàng ngày
               </p>
             </div>
@@ -156,9 +152,9 @@ export function Footer({ settings }: FooterProps) {
         </div>
 
         {/* Affiliate Disclosure Section */}
-        <div className="mt-12 pt-6 border-t border-white/10 text-xs text-[#F1F2F2]/60 leading-relaxed text-center max-w-4xl mx-auto">
+        <div className="mt-12 pt-6 border-t border-white/10 text-xs text-white/55 leading-relaxed text-center max-w-4xl mx-auto">
           <p className="bg-white/5 p-4 rounded-xl border border-white/5">
-            <span className="font-semibold text-[#D8B35A] block mb-1">
+            <span className="font-semibold text-[#F05A78] block mb-1">
               Thông Báo Tiếp Thị Liên Kết (Affiliate Disclosure)
             </span>
             {affiliateDisclosure}
@@ -166,7 +162,7 @@ export function Footer({ settings }: FooterProps) {
         </div>
 
         {/* Copyright */}
-        <div className="mt-8 text-center text-xs text-[#F1F2F2]/50">
+        <div className="mt-8 text-center text-xs text-white/45">
           <p>{footerText}</p>
         </div>
       </div>

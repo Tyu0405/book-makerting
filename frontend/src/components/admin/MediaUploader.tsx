@@ -9,6 +9,8 @@ interface MediaUploaderProps {
   onChange: (url: string) => void;
   accept?: string;
   label?: string;
+  multiple?: boolean;
+  maxFiles?: number;
 }
 
 export function MediaUploader({
@@ -17,38 +19,58 @@ export function MediaUploader({
   onChange,
   accept = 'image/*',
   label = 'Tải lên tệp',
+  multiple = false,
+  maxFiles,
 }: MediaUploaderProps) {
   const [uploading, setUploading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const input = e.currentTarget;
+    const selectedFiles = Array.from(input.files || []);
+    input.value = '';
+    if (selectedFiles.length === 0) return;
 
     setUploading(true);
     setError(null);
 
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('folder', folder);
+    const availableSlots = maxFiles === undefined ? undefined : Math.max(0, maxFiles);
+    const files = availableSlots === undefined
+      ? selectedFiles
+      : selectedFiles.slice(0, availableSlots);
+    const failures: string[] = [];
+
+    if (files.length < selectedFiles.length) {
+      failures.push(`Chỉ có thể thêm tối đa ${maxFiles} ảnh nữa.`);
+    }
 
     try {
-      const res = await fetch('/api/admin/uploads', {
-        method: 'POST',
-        body: formData,
-      });
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('folder', folder);
 
-      const data = await res.json() as { url?: string; message?: string };
-      if (!res.ok) {
-        throw new Error(data.message || 'Tải lên tệp thất bại');
+        try {
+          const res = await fetch('/api/admin/uploads', {
+            method: 'POST',
+            body: formData,
+          });
+          const data = await res.json() as { url?: string; message?: string };
+          if (!res.ok) {
+            throw new Error(data.message || 'Tải lên tệp thất bại');
+          }
+          if (!data.url) {
+            throw new Error('Máy chủ không trả về đường dẫn ảnh đã tải lên');
+          }
+          onChange(data.url);
+        } catch (err: unknown) {
+          const message = err instanceof Error ? err.message : 'Lỗi tải lên';
+          failures.push(`${file.name}: ${message}`);
+        }
       }
-
-      if (data.url) {
-        onChange(data.url);
+      if (failures.length > 0) {
+        setError(failures.join(' '));
       }
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Lỗi tải lên';
-      setError(msg);
     } finally {
       setUploading(false);
     }
@@ -61,14 +83,15 @@ export function MediaUploader({
           {uploading ? (
             <Loader2 className="w-4 h-4 animate-spin text-[#C4103B]" />
           ) : (
-            <Upload className="w-4 h-4 text-[#B8892E]" />
+            <Upload className="w-4 h-4 text-[#C4103B]" />
           )}
           <span>{uploading ? 'Đang xử lý...' : label}</span>
           <input
             type="file"
             accept={accept}
+            multiple={multiple}
             onChange={handleFileChange}
-            disabled={uploading}
+            disabled={uploading || maxFiles === 0}
             className="hidden"
           />
         </label>
@@ -88,7 +111,7 @@ export function MediaUploader({
         </p>
       )}
 
-      {value && folder !== 'models' && (
+      {value && folder !== 'models' && !multiple && (
         <div className="relative w-24 h-32 rounded-xl overflow-hidden border border-border/60 bg-surface-muted shadow-sm">
           <img src={value} alt="Preview" className="w-full h-full object-cover" />
         </div>

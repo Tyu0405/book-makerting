@@ -205,7 +205,7 @@ export default function AdminUsersPage() {
                     <tr key={u.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                       <td className="py-3 px-4 font-semibold text-foreground">
                         <div className="flex items-center gap-2">
-                          <UserCheck className="w-4 h-4 text-[#B8892E] shrink-0" />
+                          <UserCheck className="w-4 h-4 text-[#C4103B] shrink-0" />
                           <span>{u.fullName}</span>
                         </div>
                       </td>
@@ -219,7 +219,7 @@ export default function AdminUsersPage() {
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                             isAdminRole
                               ? 'bg-[#C4103B]/15 text-[#C4103B] border border-[#C4103B]/30'
-                              : 'bg-[#B8892E]/15 text-[#B8892E] border border-[#B8892E]/30'
+                              : 'bg-[#C4103B]/15 text-[#C4103B] border border-[#C4103B]/30'
                           }`}
                         >
                           <Shield className="w-3 h-3" />
@@ -248,7 +248,7 @@ export default function AdminUsersPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(u)}
-                          className="p-1.5 rounded-lg text-[#B8892E] hover:bg-[#B8892E]/10"
+                          className="p-1.5 rounded-lg text-[#C4103B] hover:bg-[#C4103B]/10"
                           title="Chỉnh sửa tài khoản"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -310,7 +310,7 @@ export default function AdminUsersPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Nguyễn Văn A"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                 />
               </div>
 
@@ -324,7 +324,7 @@ export default function AdminUsersPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="member@bookmarketing.vn"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E] disabled:opacity-50"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B] disabled:opacity-50"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export default function AdminUsersPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                   />
                 </div>
               </div>
@@ -354,7 +354,7 @@ export default function AdminUsersPage() {
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as 'ADMIN' | 'MARKETING')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#B8892E]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
                   >
                     <option value="MARKETING">MARKETING</option>
                     <option value="ADMIN">ADMIN (Quản trị cao nhất)</option>

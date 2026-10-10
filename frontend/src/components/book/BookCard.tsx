@@ -23,7 +23,7 @@ interface BookCardProps {
 
 export function BookCard({ book, priority = false }: BookCardProps) {
   return (
-    <div className="group relative flex flex-col rounded-2xl overflow-hidden bg-surface border border-border/50 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5">
+    <div className="group relative flex flex-col rounded-xl overflow-hidden bg-surface border border-border/50 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
       {/* Cover Image Container */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-muted/50">
         <Image
@@ -37,7 +37,7 @@ export function BookCard({ book, priority = false }: BookCardProps) {
 
         {/* Featured Badge */}
         {book.isFeatured && (
-          <div className="absolute top-3 left-3 bg-[#D8B35A] text-[#0E0D0B] text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+          <div className="absolute top-3 left-3 bg-[#211F20] text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
             Nổi bật
           </div>
         )}
@@ -45,7 +45,7 @@ export function BookCard({ book, priority = false }: BookCardProps) {
         {/* Category Badge */}
         <Link
           href={`/danh-muc/${book.category.slug}`}
-          className="absolute top-3 right-3 bg-[#C4103B] hover:bg-[#a50d31] text-white text-[11px] font-medium px-3 py-1 rounded-full transition-colors shadow"
+          className="absolute top-3 right-3 bg-[#C4103B] hover:bg-[#A80E34] text-white text-[11px] font-medium px-3 py-1 rounded-md transition-colors shadow"
         >
           {book.category.name}
         </Link>
@@ -69,7 +69,7 @@ export function BookCard({ book, priority = false }: BookCardProps) {
         <div className="pt-3 border-t border-border/40 flex items-center justify-between">
           <Link
             href={`/sach/${book.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B8892E] dark:text-[#D8B35A] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4103B] hover:underline"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Xem chi tiết &amp; Đọc thử</span>

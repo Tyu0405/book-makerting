@@ -94,7 +94,7 @@ export function BookViewer3D({
               onClick={() => setMode3D(true)}
               className="absolute bottom-4 right-4 px-4 py-2 rounded-xl bg-[#231F20]/90 hover:bg-[#C4103B] text-white text-xs font-semibold backdrop-blur-md shadow-lg transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Rotate3d className="w-4 h-4 text-[#D8B35A]" />
+              <Rotate3d className="w-4 h-4 text-white" />
               <span>Xem Sách 3D</span>
             </button>
           )}

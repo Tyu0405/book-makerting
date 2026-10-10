@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" suppressHydrationWarning className={`${playfair.variable} ${beVietnam.variable}`}>
-      <body className="font-sans antialiased selection:bg-[#B8892E]/20 selection:text-[#B8892E]">
+      <body className="font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -55,7 +55,7 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#B8892E]/10 text-[#B8892E] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#C4103B]/10 text-[#C4103B] flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>

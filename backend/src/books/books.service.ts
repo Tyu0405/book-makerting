@@ -91,7 +91,7 @@ export class BooksService {
 
   async findPublic(query: BookQueryDto) {
     const page = query.page ?? 1;
-    const pageSize = query.pageSize ?? 12;
+    const pageSize = query.pageSize ?? query.limit ?? 12;
     const skip = (page - 1) * pageSize;
     const now = new Date();
 
@@ -218,7 +218,7 @@ export class BooksService {
 
   async findAllAdmin(query: BookAdminQueryDto) {
     const page = query.page ?? 1;
-    const pageSize = query.pageSize ?? 12;
+    const pageSize = query.pageSize ?? query.limit ?? 12;
     const skip = (page - 1) * pageSize;
 
     const where: Prisma.BookWhereInput = {};

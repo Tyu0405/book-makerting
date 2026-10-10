@@ -16,9 +16,10 @@ export interface BannerItem {
 
 interface BannerCarouselProps {
   banners: BannerItem[];
+  priority?: boolean;
 }
 
-export function BannerCarousel({ banners }: BannerCarouselProps) {
+export function BannerCarousel({ banners, priority = false }: BannerCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
   const scrollPrev = React.useCallback(() => {
@@ -35,13 +36,13 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
     <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
-          {banners.map((b) => (
+          {banners.map((b, index) => (
             <div key={b.id} className="flex-[0_0_100%] min-w-0 relative aspect-[21/9] md:aspect-[24/9]">
               <Image
                 src={b.imageUrl}
                 alt={b.title}
                 fill
-                priority
+                priority={priority && index === 0}
                 sizes="100vw"
                 className="object-cover object-center"
               />
