@@ -59,24 +59,34 @@ async function main() {
   }
 
   // 2b. Initial Marketing User (cho test phân quyền e2e)
-  const mktEmail = 'marketing@bookmarketing.local';
+  // Lấy email/mật khẩu từ env giống như admin: nếu hardcode mà DB đã có email
+  // khác thì findUnique sẽ trượt và seed tạo thêm một user marketing trùng.
+  const mktEmail =
+    process.env.MARKETING_EMAIL || 'marketing@bookmarketing.local';
+  const mktPassword = process.env.MARKETING_PASSWORD || 'Marketing123!';
+  const mktFullName =
+    process.env.MARKETING_FULL_NAME || 'Chuyên viên Marketing';
   const existingMkt = await prisma.user.findUnique({
     where: { email: mktEmail },
   });
 
   if (!existingMkt) {
-    const mktHash = await bcrypt.hash('Marketing123!', 12);
+    const mktHash = await bcrypt.hash(mktPassword, 12);
     await prisma.user.create({
       data: {
         email: mktEmail,
         passwordHash: mktHash,
-        fullName: 'Chuyên viên Marketing',
+        fullName: mktFullName,
         roleId: marketingRole.id,
         isActive: true,
       },
     });
     // eslint-disable-next-line no-console
     console.log(`Created marketing user: ${mktEmail}`);
+  } else {
+    // Không ghi đè mật khẩu của user đã tồn tại (khác với admin có chủ đích).
+    // eslint-disable-next-line no-console
+    console.log(`Marketing user already exists: ${mktEmail}`);
   }
 
   // 3. Categories (4 categories)
