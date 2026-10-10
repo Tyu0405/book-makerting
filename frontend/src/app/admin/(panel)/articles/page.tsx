@@ -32,8 +32,12 @@ interface ArticleItem {
 }
 
 interface ArticlesResponse {
-  data: ArticleItem[];
-  meta: {
+  data?: ArticleItem[];
+  items?: ArticleItem[];
+  total?: number;
+  page?: number;
+  pageSize?: number;
+  meta?: {
     total: number;
     page: number;
     limit: number;
@@ -91,6 +95,11 @@ export default function AdminArticlesListPage() {
       deleteMutation.mutate(id);
     }
   };
+
+  const articles = data?.data || data?.items || [];
+  const totalPages = data?.meta?.totalPages || Math.ceil((data?.total || 0) / 10) || 1;
+  const currentPage = data?.meta?.page || data?.page || page;
+  const totalArticles = data?.meta?.total ?? data?.total ?? 0;
 
   return (
     <div className="space-y-6 text-left">
@@ -161,7 +170,7 @@ export default function AdminArticlesListPage() {
           <div className="p-8 text-center text-red-500 text-xs">
             Lỗi khi tải danh sách bài viết.
           </div>
-        ) : data.data.length === 0 ? (
+        ) : articles.length === 0 ? (
           <div className="p-12 text-center text-foreground/50 text-xs">
             Không tìm thấy bài viết nào.
           </div>
@@ -179,7 +188,7 @@ export default function AdminArticlesListPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
-                {data.data.map((art) => (
+                {articles.map((art) => (
                   <tr key={art.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4 font-semibold text-foreground max-w-sm">
                       <div className="flex items-center gap-2">
@@ -257,10 +266,10 @@ export default function AdminArticlesListPage() {
         )}
 
         {/* Pagination */}
-        {data && data.meta.totalPages > 1 && (
+        {totalPages > 1 && (
           <div className="p-4 border-t border-border/40 flex items-center justify-between text-xs text-foreground/60">
             <span>
-              Trang {data.meta.page} / {data.meta.totalPages} (Tổng cộng {data.meta.total} bài viết)
+              Trang {currentPage} / {totalPages} (Tổng cộng {totalArticles} bài viết)
             </span>
             <div className="flex gap-2">
               <button
@@ -271,7 +280,7 @@ export default function AdminArticlesListPage() {
                 Trước
               </button>
               <button
-                disabled={page >= data.meta.totalPages}
+                disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
                 className="px-3 py-1.5 rounded-lg border border-border/60 hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40"
               >

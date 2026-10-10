@@ -31,8 +31,12 @@ interface BookItem {
 }
 
 interface BooksResponse {
-  data: BookItem[];
-  meta: {
+  data?: BookItem[];
+  items?: BookItem[];
+  total?: number;
+  page?: number;
+  pageSize?: number;
+  meta?: {
     total: number;
     page: number;
     limit: number;
@@ -90,6 +94,11 @@ export default function AdminBooksListPage() {
       deleteMutation.mutate(id);
     }
   };
+
+  const books = data?.data || data?.items || [];
+  const totalPages = data?.meta?.totalPages || Math.ceil((data?.total || 0) / 10) || 1;
+  const currentPage = data?.meta?.page || data?.page || page;
+  const totalBooks = data?.meta?.total ?? data?.total ?? 0;
 
   return (
     <div className="space-y-6 text-left">
@@ -161,7 +170,7 @@ export default function AdminBooksListPage() {
           <div className="p-8 text-center text-red-500 text-xs">
             Lỗi khi tải dữ liệu sách.
           </div>
-        ) : data.data.length === 0 ? (
+        ) : books.length === 0 ? (
           <div className="p-12 text-center text-foreground/50 text-xs">
             Không tìm thấy cuốn sách nào phù hợp.
           </div>
@@ -180,7 +189,7 @@ export default function AdminBooksListPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
-                {data.data.map((book) => (
+                {books.map((book) => (
                   <tr key={book.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4">
                       <div className="w-10 h-14 rounded-lg overflow-hidden bg-surface-muted border border-border/40 relative">
@@ -274,10 +283,10 @@ export default function AdminBooksListPage() {
         )}
 
         {/* Pagination */}
-        {data && data.meta.totalPages > 1 && (
+        {totalPages > 1 && (
           <div className="p-4 border-t border-border/40 flex items-center justify-between text-xs text-foreground/60">
             <span>
-              Trang {data.meta.page} / {data.meta.totalPages} (Tổng cộng {data.meta.total} cuốn)
+              Trang {currentPage} / {totalPages} (Tổng cộng {totalBooks} cuốn)
             </span>
             <div className="flex gap-2">
               <button
@@ -288,7 +297,7 @@ export default function AdminBooksListPage() {
                 Trước
               </button>
               <button
-                disabled={page >= data.meta.totalPages}
+                disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
                 className="px-3 py-1.5 rounded-lg border border-border/60 hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40"
               >

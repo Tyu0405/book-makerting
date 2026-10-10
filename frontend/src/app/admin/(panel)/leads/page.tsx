@@ -16,6 +16,7 @@ interface LeadItem {
   id: string;
   fullName: string;
   email: string;
+  phoneNumber?: string;
   phone?: string;
   note?: string;
   status: 'NEW' | 'CONTACTED' | 'QUALIFIED' | 'CONVERTED' | 'SPAM';
@@ -24,8 +25,12 @@ interface LeadItem {
 }
 
 interface LeadsResponse {
-  data: LeadItem[];
-  meta: {
+  data?: LeadItem[];
+  items?: LeadItem[];
+  total?: number;
+  page?: number;
+  pageSize?: number;
+  meta?: {
     total: number;
     page: number;
     limit: number;
@@ -102,6 +107,11 @@ export default function AdminLeadsPage() {
     }
   };
 
+  const leads = data?.data || data?.items || [];
+  const totalPages = data?.meta?.totalPages || Math.ceil((data?.total || 0) / 15) || 1;
+  const currentPage = data?.meta?.page || data?.page || page;
+  const totalLeads = data?.meta?.total ?? data?.total ?? 0;
+
   return (
     <div className="space-y-6 text-left">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/40 pb-6">
@@ -160,7 +170,7 @@ export default function AdminLeadsPage() {
           <div className="p-8 text-center text-red-500 text-xs">
             Lỗi khi tải danh sách leads.
           </div>
-        ) : data.data.length === 0 ? (
+        ) : leads.length === 0 ? (
           <div className="p-12 text-center text-foreground/50 text-xs">
             Không tìm thấy thông tin khách hàng nào.
           </div>
@@ -178,7 +188,7 @@ export default function AdminLeadsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
-                {data.data.map((lead) => (
+                {leads.map((lead) => (
                   <tr key={lead.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
@@ -192,10 +202,10 @@ export default function AdminLeadsPage() {
                         <Mail className="w-3.5 h-3.5 text-foreground/40 shrink-0" />
                         <span>{lead.email}</span>
                       </div>
-                      {lead.phone && (
+                      {(lead.phoneNumber || lead.phone) && (
                         <div className="flex items-center gap-1.5 text-foreground/60">
                           <PhoneCall className="w-3.5 h-3.5 text-foreground/40 shrink-0" />
-                          <span>{lead.phone}</span>
+                          <span>{lead.phoneNumber || lead.phone}</span>
                         </div>
                       )}
                     </td>
@@ -249,10 +259,10 @@ export default function AdminLeadsPage() {
         )}
 
         {/* Pagination */}
-        {data && data.meta.totalPages > 1 && (
+        {totalPages > 1 && (
           <div className="p-4 border-t border-border/40 flex items-center justify-between text-xs text-foreground/60">
             <span>
-              Trang {data.meta.page} / {data.meta.totalPages} (Tổng cộng {data.meta.total} khách hàng)
+              Trang {currentPage} / {totalPages} (Tổng cộng {totalLeads} khách hàng)
             </span>
             <div className="flex gap-2">
               <button
@@ -263,7 +273,7 @@ export default function AdminLeadsPage() {
                 Trước
               </button>
               <button
-                disabled={page >= data.meta.totalPages}
+                disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
                 className="px-3 py-1.5 rounded-lg border border-border/60 hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-40"
               >

@@ -215,7 +215,7 @@ export default function AdminBannersPage() {
                     {b.title}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-xs text-foreground/60">
-                    <span className="font-mono">{b.position}</span>
+                    <span className="font-mono">{b.position || 'Trang chủ'}</span>
                     {b.linkUrl && (
                       <>
                         <span>&bull;</span>

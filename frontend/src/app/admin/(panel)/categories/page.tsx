@@ -20,6 +20,7 @@ interface CategoryItem {
   description?: string;
   sortOrder: number;
   booksCount?: number;
+  totalBooks?: number;
 }
 
 export default function AdminCategoriesPage() {
@@ -206,7 +207,7 @@ export default function AdminCategoriesPage() {
                     </td>
 
                     <td className="py-3 px-4 text-center font-mono font-bold text-foreground">
-                      {cat.booksCount ?? 0}
+                      {cat.totalBooks ?? cat.booksCount ?? 0}
                     </td>
 
                     <td className="py-3 px-4 text-right">

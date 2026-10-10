@@ -24,7 +24,7 @@ interface CurrentUserData {
   id: string;
   email: string;
   fullName: string;
-  role: 'ADMIN' | 'MARKETING';
+  role: { id: number; name: 'ADMIN' | 'MARKETING'; description?: string } | 'ADMIN' | 'MARKETING';
 }
 
 export default function AdminPanelLayout({
@@ -76,7 +76,13 @@ export default function AdminPanelLayout({
     );
   }
 
-  const isAdmin = user?.role === 'ADMIN';
+  const userRole: string =
+    typeof user?.role === 'object' && user?.role
+      ? (user.role as { name: string }).name
+      : typeof user?.role === 'string'
+      ? user.role
+      : '';
+  const isAdmin = userRole === 'ADMIN';
 
   const menuItems = [
     { label: 'Thống kê tổng quan', href: '/admin', icon: LayoutDashboard },
@@ -136,7 +142,7 @@ export default function AdminPanelLayout({
               </p>
               <div className="flex items-center gap-1.5 text-[10px] text-foreground/60 uppercase font-mono tracking-wider">
                 <Shield className="w-3 h-3 text-[#B8892E]" />
-                <span>{user.role}</span>
+                <span>{userRole}</span>
               </div>
             </div>
           )}

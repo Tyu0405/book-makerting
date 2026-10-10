@@ -274,9 +274,16 @@ export class BooksService {
 
     return {
       items,
+      data: items,
       total,
       page,
       pageSize,
+      meta: {
+        total,
+        page,
+        limit: pageSize,
+        totalPages: Math.ceil(total / pageSize) || 1,
+      },
     };
   }
 

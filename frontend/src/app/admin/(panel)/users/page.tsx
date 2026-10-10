@@ -19,7 +19,7 @@ interface UserItem {
   id: string;
   email: string;
   fullName: string;
-  role: 'ADMIN' | 'MARKETING';
+  role: { id: number; name: 'ADMIN' | 'MARKETING'; description?: string } | 'ADMIN' | 'MARKETING';
   isActive: boolean;
   createdAt: string;
 }
@@ -131,7 +131,8 @@ export default function AdminUsersPage() {
     setEmail(u.email);
     setFullName(u.fullName);
     setPassword('');
-    setRole(u.role);
+    const roleVal = typeof u.role === 'object' && u.role ? (u.role as { name: string }).name : u.role;
+    setRole(roleVal === 'ADMIN' ? 'ADMIN' : 'MARKETING');
     setIsActive(u.isActive);
     setFormError(null);
     setModalOpen(true);
@@ -191,31 +192,40 @@ export default function AdminUsersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
-                {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                    <td className="py-3 px-4 font-semibold text-foreground">
-                      <div className="flex items-center gap-2">
-                        <UserCheck className="w-4 h-4 text-[#B8892E] shrink-0" />
-                        <span>{u.fullName}</span>
-                      </div>
-                    </td>
+                {users.map((u) => {
+                  const roleName: string =
+                    typeof u.role === 'object' && u.role
+                      ? (u.role as { name: string }).name
+                      : typeof u.role === 'string'
+                      ? u.role
+                      : '';
+                  const isAdminRole = roleName === 'ADMIN';
 
-                    <td className="py-3 px-4 font-mono text-foreground/80">
-                      {u.email}
-                    </td>
+                  return (
+                    <tr key={u.id} className="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+                      <td className="py-3 px-4 font-semibold text-foreground">
+                        <div className="flex items-center gap-2">
+                          <UserCheck className="w-4 h-4 text-[#B8892E] shrink-0" />
+                          <span>{u.fullName}</span>
+                        </div>
+                      </td>
 
-                    <td className="py-3 px-4">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          u.role === 'ADMIN'
-                            ? 'bg-[#C4103B]/15 text-[#C4103B] border border-[#C4103B]/30'
-                            : 'bg-[#B8892E]/15 text-[#B8892E] border border-[#B8892E]/30'
-                        }`}
-                      >
-                        <Shield className="w-3 h-3" />
-                        <span>{u.role}</span>
-                      </span>
-                    </td>
+                      <td className="py-3 px-4 font-mono text-foreground/80">
+                        {u.email}
+                      </td>
+
+                      <td className="py-3 px-4">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            isAdminRole
+                              ? 'bg-[#C4103B]/15 text-[#C4103B] border border-[#C4103B]/30'
+                              : 'bg-[#B8892E]/15 text-[#B8892E] border border-[#B8892E]/30'
+                          }`}
+                        >
+                          <Shield className="w-3 h-3" />
+                          <span>{roleName}</span>
+                        </span>
+                      </td>
 
                     <td className="py-3 px-4">
                       <span
@@ -258,7 +268,8 @@ export default function AdminUsersPage() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
