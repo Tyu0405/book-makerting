@@ -10,7 +10,7 @@ if ! docker ps -a --format '{{.Names}}' | grep -qx sqlserver; then
     -e MSSQL_SA_PASSWORD="$DB_PASSWORD" \
     -e MSSQL_MEMORY_LIMIT_MB=1536 \
     --memory=2g \
-    -p 127.0.0.1:1433:1433 \
+    -p 0.0.0.0:1433:1433 \
     -v mssql_data:/var/opt/mssql \
     mcr.microsoft.com/mssql/server:2022-latest
 fi
