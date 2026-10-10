@@ -56,16 +56,40 @@ export class UsersService {
       throw new ConflictException('Email này đã được sử dụng');
     }
 
+    const roleId = await this.resolveRoleId(dto.roleId, dto.role);
     const passwordHash = await bcrypt.hash(dto.password, 12);
     return this.prisma.user.create({
       data: {
         email: dto.email,
         passwordHash,
         fullName: dto.fullName,
-        roleId: dto.roleId,
+        roleId,
+        isActive: dto.isActive ?? true,
       },
       select: userSelect,
     });
+  }
+
+  /**
+   * Chấp nhận cả `roleId` lẫn tên role (`role`) — frontend gửi tên role
+   * ('ADMIN' | 'MARKETING') vì không có endpoint liệt kê role để lấy ID.
+   * Tra ID từ bảng Roles, không hardcode.
+   */
+  private async resolveRoleId(
+    roleId?: number,
+    roleName?: 'ADMIN' | 'MARKETING',
+  ): Promise<number> {
+    if (typeof roleId === 'number') return roleId;
+    if (roleName) {
+      const role = await this.prisma.role.findUnique({
+        where: { name: roleName },
+      });
+      if (!role) {
+        throw new BadRequestException(`Vai trò "${roleName}" không tồn tại`);
+      }
+      return role.id;
+    }
+    throw new BadRequestException('Cần cung cấp vai trò (roleId hoặc role)');
   }
 
   async update(id: string, dto: UpdateUserDto, currentUserId: string) {
@@ -83,6 +107,10 @@ export class UsersService {
       throw new BadRequestException('Không thể tự vô hiệu hóa tài khoản của chính mình');
     }
 
+    const newRoleId =
+      dto.roleId ??
+      (dto.role ? await this.resolveRoleId(undefined, dto.role) : undefined);
+
     // Kiểm tra nếu là ADMIN cuối cùng mà bị hạ quyền hoặc vô hiệu hóa
     if (user.role.name === 'ADMIN') {
       const adminCount = await this.prisma.user.count({
@@ -92,7 +120,7 @@ export class UsersService {
         if (dto.isActive === false) {
           throw new BadRequestException('Không thể vô hiệu hóa quản trị viên cuối cùng');
         }
-        if (dto.roleId && dto.roleId !== user.roleId) {
+        if (newRoleId && newRoleId !== user.roleId) {
           throw new BadRequestException('Không thể thay đổi vai trò của quản trị viên cuối cùng');
         }
       }
@@ -101,7 +129,7 @@ export class UsersService {
     const data: Record<string, unknown> = {};
     if (dto.fullName) data.fullName = dto.fullName;
     if (typeof dto.isActive === 'boolean') data.isActive = dto.isActive;
-    if (dto.roleId) data.roleId = dto.roleId;
+    if (newRoleId) data.roleId = newRoleId;
     if (dto.password) {
       data.passwordHash = await bcrypt.hash(dto.password, 12);
     }

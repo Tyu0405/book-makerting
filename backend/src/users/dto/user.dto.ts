@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength, IsInt, IsOptional, IsBoolean } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, MinLength, IsInt, IsOptional, IsBoolean, IsIn } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 
@@ -21,9 +21,25 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'Họ tên không được để trống' })
   fullName!: string;
 
-  @ApiProperty({ example: 2 })
+  @ApiPropertyOptional({
+    example: 2,
+    description: 'ID vai trò (1=ADMIN, 2=MARKETING). Có thể dùng `role` thay thế.',
+  })
+  @IsOptional()
   @IsInt()
-  roleId!: number;
+  roleId?: number;
+
+  @ApiPropertyOptional({ example: 'MARKETING', enum: ['ADMIN', 'MARKETING'] })
+  @IsOptional()
+  @IsIn(['ADMIN', 'MARKETING'], {
+    message: 'Vai trò không hợp lệ (chỉ ADMIN hoặc MARKETING)',
+  })
+  role?: 'ADMIN' | 'MARKETING';
+
+  @ApiPropertyOptional({ example: true, default: true })
+  @IsOptional()
+  @IsBoolean()
+  isActive?: boolean;
 }
 
 export class UpdateUserDto {
@@ -43,6 +59,13 @@ export class UpdateUserDto {
   @IsOptional()
   @IsInt()
   roleId?: number;
+
+  @ApiPropertyOptional({ example: 'MARKETING', enum: ['ADMIN', 'MARKETING'] })
+  @IsOptional()
+  @IsIn(['ADMIN', 'MARKETING'], {
+    message: 'Vai trò không hợp lệ (chỉ ADMIN hoặc MARKETING)',
+  })
+  role?: 'ADMIN' | 'MARKETING';
 
   @ApiPropertyOptional({ example: true })
   @IsOptional()
