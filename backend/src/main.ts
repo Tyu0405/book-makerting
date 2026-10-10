@@ -3,7 +3,8 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { RequestMethod, ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
-import cookieParser from 'cookie-parser';
+import * as cookieParserImport from 'cookie-parser';
+const cookieParser = (cookieParserImport as any).default || cookieParserImport;
 import { json } from 'express';
 import { AppModule } from './app.module';
 

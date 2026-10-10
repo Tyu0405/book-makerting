@@ -1,17 +1,23 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 
 export class LoginDto {
-  @ApiProperty({ example: 'admin@bookmarketing.local' })
+  @ApiProperty({ example: 'admin', required: false })
   @Transform(({ value }: { value: string }) => value?.trim())
-  @IsEmail({}, { message: 'Email không hợp lệ' })
-  @IsNotEmpty({ message: 'Vui lòng nhập email' })
-  email!: string;
+  @IsOptional()
+  @IsString({ message: 'Tên đăng nhập hoặc email phải là chuỗi' })
+  username?: string;
 
-  @ApiProperty({ example: 'Admin123456!' })
+  @ApiProperty({ example: 'admin@bookmarketing.local', required: false })
+  @Transform(({ value }: { value: string }) => value?.trim())
+  @IsOptional()
+  @IsString()
+  email?: string;
+
+  @ApiProperty({ example: '123' })
   @IsString({ message: 'Mật khẩu phải là chuỗi ký tự' })
   @IsNotEmpty({ message: 'Vui lòng nhập mật khẩu' })
-  @MinLength(6, { message: 'Mật khẩu tối thiểu 6 ký tự' })
+  @MinLength(3, { message: 'Mật khẩu tối thiểu 3 ký tự' })
   password!: string;
 }

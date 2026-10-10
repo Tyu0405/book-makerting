@@ -14,10 +14,26 @@ export class AuthService {
   ) {}
 
   async login(loginDto: LoginDto) {
-    const { email, password } = loginDto;
+    const rawIdentifier = (loginDto.username || loginDto.email || '').trim();
+    const { password } = loginDto;
 
-    const user = await this.prisma.user.findUnique({
-      where: { email },
+    // Cho phép nhập username "admin", "marketing" hoặc email đầy đủ
+    let searchEmail = rawIdentifier;
+    if (rawIdentifier.toLowerCase() === 'admin') {
+      searchEmail = 'admin@bookmarketing.local';
+    } else if (rawIdentifier.toLowerCase() === 'marketing') {
+      searchEmail = 'marketing@bookmarketing.local';
+    }
+
+    // Tìm kiếm theo email hoặc searchEmail
+    let user = await this.prisma.user.findFirst({
+      where: {
+        OR: [
+          { email: searchEmail },
+          { email: rawIdentifier },
+          { fullName: rawIdentifier },
+        ],
+      },
       include: { role: true },
     });
 

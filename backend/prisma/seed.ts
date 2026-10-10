@@ -28,16 +28,16 @@ async function main() {
 
   // 2. Initial Admin User
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@bookmarketing.local';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin123456!';
+  const adminPassword = process.env.ADMIN_PASSWORD || '123';
   const adminFullName = process.env.ADMIN_FULL_NAME || 'Quản trị viên';
 
+  const passwordHash = await bcrypt.hash(adminPassword, 12);
   const existingAdmin = await prisma.user.findUnique({
     where: { email: adminEmail },
   });
 
   let adminUser;
   if (!existingAdmin) {
-    const passwordHash = await bcrypt.hash(adminPassword, 12);
     adminUser = await prisma.user.create({
       data: {
         email: adminEmail,
@@ -48,11 +48,14 @@ async function main() {
       },
     });
     // eslint-disable-next-line no-console
-    console.log(`Created admin user: ${adminEmail}`);
+    console.log(`Created admin user: ${adminEmail} (password: ${adminPassword})`);
   } else {
-    adminUser = existingAdmin;
+    adminUser = await prisma.user.update({
+      where: { id: existingAdmin.id },
+      data: { passwordHash },
+    });
     // eslint-disable-next-line no-console
-    console.log(`Admin user already exists: ${adminEmail}`);
+    console.log(`Updated admin password for: ${adminEmail}`);
   }
 
   // 2b. Initial Marketing User (cho test phân quyền e2e)
