@@ -26,7 +26,11 @@ export class LocalStorageService implements IStorageService {
     fs.writeFileSync(fullPath, buffer);
 
     const port = this.configService.get<string>('PORT') || '5000';
-    const baseUrl = `http://localhost:${port}/api/uploads`;
-    return `${baseUrl}/${key.replace(/\\/g, '/')}`;
+    // File tĩnh được phục vụ tại /uploads (AppModule.configure), KHÔNG phải /api/uploads.
+    // Host lấy từ env để không nhúng localhost vào URL trả cho client.
+    const baseUrl =
+      this.configService.get<string>('LOCAL_STORAGE_PUBLIC_BASE_URL') ||
+      `http://localhost:${port}`;
+    return `${baseUrl.replace(/\/+$/, '')}/uploads/${key.replace(/\\/g, '/')}`;
   }
 }
