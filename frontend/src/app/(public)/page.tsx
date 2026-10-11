@@ -154,7 +154,7 @@ export default async function HomePage() {
                 ) : (
                   banners && banners.length > 0 ? (
                     <div className="w-full max-w-xl">
-                      <BannerCarousel banners={banners} priority />
+                      <BannerCarousel banners={banners} priority headingTone="onDark" />
                     </div>
                   ) : (
                     <HeroBook3D />
