@@ -53,7 +53,8 @@ export class DashboardService {
           id: 'desc',
         },
       },
-      take: 10,
+      // Lấy dư rồi lọc bỏ sách đã xoá ở dưới, để vẫn đủ 10 sách thật.
+      take: 50,
     });
 
     const bookIds = topBooksRaw.map((b) => b.bookId);
@@ -63,16 +64,22 @@ export class DashboardService {
     });
     const bookMap = new Map(booksInfo.map((b) => [b.id, b]));
 
-    const topBooks = topBooksRaw.map((b) => {
-      const book = bookMap.get(b.bookId);
-      return {
-        bookId: b.bookId,
-        title: book?.title ?? 'Sách đã xóa',
-        slug: book?.slug ?? '',
-        coverImage: book?.coverImage ?? '',
-        clicks: b._count.id,
-      };
-    });
+    // Bảng xếp hạng chỉ hiện sách còn tồn tại. ClickEvents cố ý không có khoá
+    // ngoại (bảng log) nên khi xoá sách, log click cũ vẫn giữ book_id đã mất —
+    // những dòng đó chỉ là dữ liệu thống kê, không phải sách, nên ẩn đi.
+    const topBooks = topBooksRaw
+      .filter((b) => bookMap.has(b.bookId))
+      .slice(0, 10)
+      .map((b) => {
+        const book = bookMap.get(b.bookId)!;
+        return {
+          bookId: b.bookId,
+          title: book.title,
+          slug: book.slug,
+          coverImage: book.coverImage,
+          clicks: b._count.id,
+        };
+      });
 
     // Clicks grouped by day (30 days)
     // Lấy danh sách click theo ngày (dùng findMany hẹp hoặc lặp 30 ngày)
