@@ -19,11 +19,8 @@ interface BannerItem {
   title: string;
   imageUrl: string;
   linkUrl?: string;
-  position: string;
   isActive: boolean;
   sortOrder: number;
-  startDate?: string;
-  endDate?: string;
 }
 
 export default function AdminBannersPage() {
@@ -34,7 +31,6 @@ export default function AdminBannersPage() {
   const [title, setTitle] = React.useState('');
   const [imageUrl, setImageUrl] = React.useState('');
   const [linkUrl, setLinkUrl] = React.useState('');
-  const [position, setPosition] = React.useState('HOME_HERO');
   const [isActive, setIsActive] = React.useState(true);
   const [sortOrder, setSortOrder] = React.useState(0);
   const [formError, setFormError] = React.useState<string | null>(null);
@@ -67,7 +63,6 @@ export default function AdminBannersPage() {
           title,
           imageUrl,
           linkUrl: linkUrl.trim() ? linkUrl.trim() : undefined,
-          position,
           isActive,
           sortOrder: Number(sortOrder) || 0,
         }),
@@ -108,7 +103,6 @@ export default function AdminBannersPage() {
     setTitle('');
     setImageUrl('');
     setLinkUrl('');
-    setPosition('HOME_HERO');
     setIsActive(true);
     setSortOrder(0);
     setFormError(null);
@@ -124,7 +118,6 @@ export default function AdminBannersPage() {
     setTitle(b.title);
     setImageUrl(b.imageUrl);
     setLinkUrl(b.linkUrl || '');
-    setPosition(b.position || 'HOME_HERO');
     setIsActive(b.isActive);
     setSortOrder(b.sortOrder);
     setFormError(null);
@@ -215,10 +208,8 @@ export default function AdminBannersPage() {
                     {b.title}
                   </h3>
                   <div className="flex items-center gap-2 mt-1 text-xs text-foreground/60">
-                    <span className="font-mono">{b.position || 'Trang chủ'}</span>
                     {b.linkUrl && (
                       <>
-                        <span>&bull;</span>
                         <a
                           href={b.linkUrl}
                           target="_blank"
@@ -320,33 +311,16 @@ export default function AdminBannersPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-semibold text-foreground/80 mb-1">
-                    Vị trí hiển thị
-                  </label>
-                  <select
-                    value={position}
-                    onChange={(e) => setPosition(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
-                  >
-                    <option value="HOME_HERO">HOME_HERO (Trang chủ Carousel)</option>
-                    <option value="SIDEBAR">SIDEBAR (Cột bên)</option>
-                    <option value="POPUP">POPUP</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-foreground/80 mb-1">
-                    Thứ tự ưu tiên
-                  </label>
-                  <input
-                    type="number"
-                    value={sortOrder}
-                    onChange={(e) => setSortOrder(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
-                  />
-                </div>
+              <div>
+                <label className="block font-semibold text-foreground/80 mb-1">
+                  Thứ tự ưu tiên
+                </label>
+                <input
+                  type="number"
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(Number(e.target.value))}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
+                />
               </div>
 
               <div className="pt-2">
