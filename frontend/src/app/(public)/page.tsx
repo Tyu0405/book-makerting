@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, BookOpen, Sparkles, TrendingUp, Compass, Award } from 'lucide-react';
 import { apiGet } from '@/lib/api';
 import {
@@ -9,6 +8,7 @@ import {
 } from '@/lib/seo';
 import { BookCard, BookCardItem } from '@/components/book/BookCard';
 import { BannerCarousel, BannerItem } from '@/components/home/BannerCarousel';
+import { HeroBook3D } from '@/components/home/HeroBook3D';
 import { LeadForm } from '@/components/book/LeadForm';
 
 export const revalidate = 3600; // ISR 1 hour
@@ -54,6 +54,16 @@ export default async function HomePage() {
     }),
     apiGet<Record<string, string>>('/settings/public', { tags: ['settings'] }),
   ]);
+
+  // Sách cho hero: ưu tiên sách nổi bật, chưa có thì lấy sách mới nhất.
+  let heroBook = booksRes?.items?.[0] ?? null;
+  if (!heroBook) {
+    const latestRes = await apiGet<{ items: BookCardItem[] }>(
+      '/books?pageSize=1',
+      { tags: ['books'] },
+    );
+    heroBook = latestRes?.items?.[0] ?? null;
+  }
 
   const websiteSchema = generateWebSiteSchema();
   const organizationSchema = generateOrganizationSchema(
@@ -126,20 +136,11 @@ export default async function HomePage() {
                 <div className="absolute right-[8%] top-[8%] text-[10px] font-medium tracking-[0.14em] text-white/65">
                   01 / MINDSET COLLECTION
                 </div>
-                {booksRes?.items?.[0] ? (
+                {heroBook ? (
                   <>
                     <div className="absolute h-[280px] w-[280px] md:h-[360px] md:w-[360px] rounded-full border border-white/10" />
                     <div className="absolute h-[220px] w-[220px] md:h-[290px] md:w-[290px] rounded-full border border-white/10" />
-                    <div className="relative h-[280px] w-[195px] md:h-[360px] md:w-[250px] rotate-[3deg] rounded-sm bg-white p-2 shadow-[24px_28px_50px_rgba(35,0,10,0.32)]">
-                      <Image
-                        src={booksRes.items[0].coverImage}
-                        alt={booksRes.items[0].title}
-                        fill
-                        priority
-                        sizes="(max-width: 768px) 195px, 250px"
-                        className="object-cover"
-                      />
-                    </div>
+                    <HeroBook3D coverImage={heroBook.coverImage} title={heroBook.title} />
                     <div className="absolute bottom-7 right-0 flex max-w-[210px] items-center gap-3 rounded-md bg-white px-4 py-3 text-[#211F20] shadow-xl md:bottom-10 md:right-2">
                       <Sparkles className="h-5 w-5 shrink-0 text-[#C4103B]" />
                       <div>
@@ -156,17 +157,7 @@ export default async function HomePage() {
                       <BannerCarousel banners={banners} priority />
                     </div>
                   ) : (
-                    <div className="relative flex h-[280px] w-[195px] rotate-[3deg] items-center justify-center rounded-sm bg-[#F8F5EF] text-[#211F20] shadow-[24px_28px_50px_rgba(35,0,10,0.32)] md:h-[360px] md:w-[250px]">
-                      <div className="absolute inset-2 border border-[#C4103B]/20" />
-                      <div className="relative px-6 text-center">
-                        <BookOpen className="mx-auto mb-5 h-8 w-8 text-[#C4103B]" />
-                        <p className="font-sans text-lg font-bold leading-snug md:text-2xl">
-                          Mở sách.
-                          <br />
-                          Mở tư duy.
-                        </p>
-                      </div>
-                    </div>
+                    <HeroBook3D />
                   )
                 )}
               </div>
