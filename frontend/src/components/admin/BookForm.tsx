@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { MediaUploader } from './MediaUploader';
 import { TipTapEditor } from './TipTapEditor';
+import { toPrice } from '@/lib/price';
 
 interface CategoryOption {
   id: number;
@@ -49,17 +50,6 @@ interface BookFormData {
     sortOrder: number;
     isActive: boolean;
   }[];
-}
-
-/**
- * Giá tham khảo để gửi lên API. Để trống nghĩa là KHÔNG có giá (gửi undefined),
- * tuyệt đối không được để thành 0: API trả null cho link không có giá, mà
- * Number(null) === 0 nên link sẽ bị lưu giá 0đ.
- */
-function toPrice(value: number | '' | null | undefined): number | undefined {
-  if (value === '' || value === null || value === undefined) return undefined;
-  const n = Number(value);
-  return Number.isFinite(n) ? n : undefined;
 }
 
 interface BookFormProps {
