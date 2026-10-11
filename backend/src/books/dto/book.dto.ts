@@ -145,7 +145,9 @@ export class CreateBookDto {
 
   @ApiPropertyOptional({ example: 'DRAFT', enum: ['DRAFT', 'PUBLISHED'] })
   @IsOptional()
-  @IsIn(['DRAFT', 'PUBLISHED'], { message: 'Trạng thái chỉ có thể là DRAFT hoặc PUBLISHED' })
+  @IsIn(['DRAFT', 'PUBLISHED', 'ARCHIVED'], {
+    message: 'Trạng thái chỉ có thể là DRAFT, PUBLISHED hoặc ARCHIVED',
+  })
   status?: string = 'DRAFT';
 
   @ApiPropertyOptional()
@@ -265,7 +267,7 @@ export class UpdateBookDto {
 
   @ApiPropertyOptional({ enum: ['DRAFT', 'PUBLISHED'] })
   @IsOptional()
-  @IsIn(['DRAFT', 'PUBLISHED'])
+  @IsIn(['DRAFT', 'PUBLISHED', 'ARCHIVED'])
   status?: string;
 
   @ApiPropertyOptional()

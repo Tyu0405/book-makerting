@@ -416,7 +416,15 @@ export class BooksService {
       throw new NotFoundException('Không tìm thấy sách');
     }
 
-    await this.prisma.book.delete({ where: { id } });
+    // BookImages và AffiliateLinks đã cascade sẵn ở tầng DB (ON DELETE CASCADE).
+    // ClickEvents thì không: bảng log cố ý không có khoá ngoại nên không có gì
+    // cascade, phải xoá tay — nếu không sẽ còn log click mồ côi trỏ tới sách đã
+    // xoá (đúng lỗi hiện trên dashboard). Muốn giữ số liệu thì dùng trạng thái
+    // ARCHIVED (ẩn) thay vì xoá.
+    await this.prisma.$transaction([
+      this.prisma.clickEvent.deleteMany({ where: { bookId: id } }),
+      this.prisma.book.delete({ where: { id } }),
+    ]);
     this.revalidateService.revalidateTags(['books', `book:${book.slug}`, 'categories']);
     return { ok: true, message: 'Đã xóa sách thành công' };
   }

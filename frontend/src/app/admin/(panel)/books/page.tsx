@@ -12,6 +12,8 @@ import {
   Loader2,
   AlertCircle,
   Sparkles,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 
 interface BookItem {
@@ -90,9 +92,49 @@ export default function AdminBooksListPage() {
   });
 
   const handleDelete = (id: number, title: string) => {
-    if (confirm(`Bạn có chắc chắn muốn xóa cuốn sách "${title}"?`)) {
+    if (
+      confirm(
+        `Bạn có chắc chắn muốn xóa cuốn sách "${title}"?\n\nToàn bộ link affiliate, ảnh xem trước và số liệu click của sách này sẽ bị xoá theo.\nNếu chỉ muốn tạm ẩn mà vẫn giữ số liệu, hãy dùng nút Ẩn thay vì xoá.`,
+      )
+    ) {
       deleteMutation.mutate(id);
     }
+  };
+
+  // Ẩn/hiện sách: ẩn = chuyển sang ARCHIVED, sách biến khỏi trang công khai
+  // nhưng toàn bộ dữ liệu và số liệu click vẫn được giữ.
+  const visibilityMutation = useMutation({
+    mutationFn: async ({ id, next }: { id: number; next: 'ARCHIVED' | 'PUBLISHED' }) => {
+      const res = await fetch(`/api/admin/books/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: next }),
+      });
+      if (!res.ok) {
+        const err = (await res.json()) as { message?: string | string[] };
+        throw new Error(
+          (Array.isArray(err.message) ? err.message.join(', ') : err.message) ||
+            'Không đổi được trạng thái ẩn/hiện',
+        );
+      }
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-books'] });
+    },
+  });
+
+  const handleVisibility = (book: BookItem) => {
+    const hiding = book.status !== 'ARCHIVED';
+    if (
+      hiding &&
+      !confirm(
+        `Ẩn cuốn sách "${book.title}" khỏi trang công khai?\nSách và số liệu click vẫn được giữ nguyên.`,
+      )
+    ) {
+      return;
+    }
+    visibilityMutation.mutate({ id: book.id, next: hiding ? 'ARCHIVED' : 'PUBLISHED' });
   };
 
   const books = data?.data || data?.items || [];
@@ -122,10 +164,12 @@ export default function AdminBooksListPage() {
         </Link>
       </div>
 
-      {deleteMutation.isError && (
+      {(deleteMutation.isError || visibilityMutation.isError) && (
         <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{deleteMutation.error.message}</span>
+          <span>
+            {deleteMutation.error?.message ?? visibilityMutation.error?.message}
+          </span>
         </div>
       )}
 
@@ -258,6 +302,27 @@ export default function AdminBooksListPage() {
                             <ExternalLink className="w-4 h-4" />
                           </Link>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => handleVisibility(book)}
+                          disabled={visibilityMutation.isPending}
+                          className={`p-1.5 rounded-lg disabled:opacity-40 ${
+                            book.status === 'ARCHIVED'
+                              ? 'text-emerald-600 hover:bg-emerald-500/10'
+                              : 'text-foreground/60 hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'
+                          }`}
+                          title={
+                            book.status === 'ARCHIVED'
+                              ? 'Hiện lại trên trang công khai'
+                              : 'Ẩn khỏi trang công khai (giữ nguyên số liệu)'
+                          }
+                        >
+                          {book.status === 'ARCHIVED' ? (
+                            <Eye className="w-4 h-4" />
+                          ) : (
+                            <EyeOff className="w-4 h-4" />
+                          )}
+                        </button>
                         <Link
                           href={`/admin/books/${book.id}`}
                           className="p-1.5 rounded-lg text-[#C4103B] hover:bg-[#C4103B]/10"
