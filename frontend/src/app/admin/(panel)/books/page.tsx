@@ -28,7 +28,6 @@ interface BookItem {
     id: number;
     name: string;
   };
-  clicksCount?: number;
   createdAt: string;
 }
 
@@ -228,7 +227,6 @@ export default function AdminBooksListPage() {
                   <th className="py-3.5 px-4">Danh Mục</th>
                   <th className="py-3.5 px-4">Trạng Thái</th>
                   <th className="py-3.5 px-4 text-center">Nổi Bật</th>
-                  <th className="py-3.5 px-4 text-center">Clicks</th>
                   <th className="py-3.5 px-4 text-right">Thao Tác</th>
                 </tr>
               </thead>
@@ -284,10 +282,6 @@ export default function AdminBooksListPage() {
                       ) : (
                         <span className="text-foreground/30">-</span>
                       )}
-                    </td>
-
-                    <td className="py-3 px-4 text-center font-mono font-bold text-foreground">
-                      {book.clicksCount ?? 0}
                     </td>
 
                     <td className="py-3 px-4 text-right">
