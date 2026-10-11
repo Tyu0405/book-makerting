@@ -32,6 +32,19 @@ const nextConfig: NextConfig = {
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  async headers() {
+    // Trang admin là UI quản trị, đổi theo mỗi lần deploy: không được để
+    // trình duyệt/CDN cache, nếu không người dùng vẫn chạy bundle cũ sau khi
+    // cập nhật (đã gặp: s-maxage=31536000 khiến form vẫn là bản cũ).
+    return [
+      {
+        source: '/admin/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store, must-revalidate' },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     if (process.env.NODE_ENV !== 'production') {
       return [
