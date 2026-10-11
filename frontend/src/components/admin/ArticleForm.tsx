@@ -15,11 +15,6 @@ import {
 import { TipTapEditor } from '@/components/admin/TipTapEditor';
 import { MediaUploader } from '@/components/admin/MediaUploader';
 
-interface BookOption {
-  id: number;
-  title: string;
-}
-
 interface ArticleFormProps {
   articleId?: string;
 }
@@ -31,25 +26,13 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
   const [activeTab, setActiveTab] = React.useState<'info' | 'content' | 'seo'>('info');
   const [title, setTitle] = React.useState('');
   const [slug, setSlug] = React.useState('');
-  const [bookId, setBookId] = React.useState<number | ''>('');
   const [thumbnail, setThumbnail] = React.useState('');
   const [content, setContent] = React.useState('<p></p>');
   const [metaTitle, setMetaTitle] = React.useState('');
   const [metaDescription, setMetaDescription] = React.useState('');
-  const [books, setBooks] = React.useState<BookOption[]>([]);
 
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-
-  // Load books for optional association
-  React.useEffect(() => {
-    fetch('/api/books?limit=100')
-      .then((res) => res.json())
-      .then((json: { data?: BookOption[] }) => {
-        if (json.data) setBooks(json.data);
-      })
-      .catch(() => {});
-  }, []);
 
   // Fetch article if editing
   const { isLoading: fetchingDetail } = useQuery({
@@ -60,7 +43,6 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
       const data = await res.json();
       setTitle(data.title || '');
       setSlug(data.slug || '');
-      setBookId(data.bookId ?? '');
       setThumbnail(data.thumbnail || '');
       setContent(data.content || '<p></p>');
       setMetaTitle(data.metaTitle || '');
@@ -82,7 +64,6 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
     const payload = {
       title,
       slug: slug.trim() ? slug.trim() : undefined,
-      bookId: bookId === '' ? undefined : Number(bookId),
       thumbnail: thumbnail.trim() ? thumbnail.trim() : undefined,
       content,
       status,
@@ -226,26 +207,6 @@ export function ArticleForm({ articleId }: ArticleFormProps) {
                 placeholder="top-5-cuon-sach-phat-trien-ban-than"
                 className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
               />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-foreground/80 mb-1.5">
-                Liên kết với sách (Tùy chọn)
-              </label>
-              <select
-                value={bookId}
-                onChange={(e) =>
-                  setBookId(e.target.value === '' ? '' : Number(e.target.value))
-                }
-                className="w-full px-4 py-2.5 rounded-xl bg-surface-muted border border-border/60 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-[#C4103B]"
-              >
-                <option value="">-- Không gắn kèm sách --</option>
-                {books.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.title}
-                  </option>
-                ))}
-              </select>
             </div>
           </div>
 
