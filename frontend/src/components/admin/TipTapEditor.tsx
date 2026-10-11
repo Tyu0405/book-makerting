@@ -72,7 +72,8 @@ export function TipTapEditor({
   // Danh sách sách để chèn link trỏ về trang sách.
   React.useEffect(() => {
     let alive = true;
-    fetch('/api/books?pageSize=100')
+    // pageSize tối đa của API công khai là 50 (lớn hơn sẽ bị 400).
+    fetch('/api/books?pageSize=50')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!alive || !d) return;

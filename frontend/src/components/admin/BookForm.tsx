@@ -51,6 +51,17 @@ interface BookFormData {
   }[];
 }
 
+/**
+ * Giá tham khảo để gửi lên API. Để trống nghĩa là KHÔNG có giá (gửi undefined),
+ * tuyệt đối không được để thành 0: API trả null cho link không có giá, mà
+ * Number(null) === 0 nên link sẽ bị lưu giá 0đ.
+ */
+function toPrice(value: number | '' | null | undefined): number | undefined {
+  if (value === '' || value === null || value === undefined) return undefined;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : undefined;
+}
+
 interface BookFormProps {
   initialData?: Partial<BookFormData> & { id?: number; status?: string };
   isEdit?: boolean;
@@ -87,15 +98,22 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
     metaTitle: initialData?.metaTitle || '',
     metaDescription: initialData?.metaDescription || '',
     images: initialData?.images || [],
-    links: initialData?.links || [
-      {
-        platformName: 'Shopee',
-        affiliateUrl: '',
-        priceDisplay: '',
-        sortOrder: 1,
-        isActive: true,
-      },
-    ],
+    // Sách đã có link thì hiện đúng các link đó; chưa có thì vẫn để sẵn 1 dòng
+    // trống (giống sách mới) — nếu để mảng rỗng thì tab trông như bị lỗi.
+    links: (initialData?.links?.length
+      ? initialData.links
+      : [
+          {
+            platformName: 'Shopee',
+            affiliateUrl: '',
+            priceDisplay: '' as const,
+            sortOrder: 1,
+            isActive: true,
+          },
+        ]
+      // API trả null cho link không có giá; đổi về '' để input là controlled và
+      // lúc lưu không bị Number(null) = 0.
+    ).map((l) => ({ ...l, priceDisplay: l.priceDisplay ?? '' })),
   });
 
   React.useEffect(() => {
@@ -149,7 +167,7 @@ export function BookForm({ initialData, isEdit = false }: BookFormProps) {
           affiliateUrl: l.affiliateUrl,
           isActive: l.isActive,
           sortOrder: idx + 1,
-          priceDisplay: l.priceDisplay === '' ? undefined : Number(l.priceDisplay),
+          priceDisplay: toPrice(l.priceDisplay),
         })),
       images: form.images.map((img, idx) => ({
         url: img.url,
