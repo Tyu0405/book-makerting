@@ -24,10 +24,6 @@ interface ArticleItem {
     id: string;
     fullName: string;
   };
-  book?: {
-    id: number;
-    title: string;
-  };
   createdAt: string;
 }
 
@@ -180,7 +176,6 @@ export default function AdminArticlesListPage() {
               <thead className="bg-surface-muted text-foreground/60 border-b border-border/40 uppercase tracking-wider font-semibold text-[10px]">
                 <tr>
                   <th className="py-3.5 px-4">Tiêu Đề</th>
-                  <th className="py-3.5 px-4">Sách Liên Kết</th>
                   <th className="py-3.5 px-4">Tác Giả</th>
                   <th className="py-3.5 px-4">Trạng Thái</th>
                   <th className="py-3.5 px-4">Ngày Đăng</th>
@@ -195,14 +190,6 @@ export default function AdminArticlesListPage() {
                         <FileText className="w-4 h-4 text-[#C4103B] shrink-0" />
                         <span className="line-clamp-1">{art.title}</span>
                       </div>
-                    </td>
-
-                    <td className="py-3 px-4 text-foreground/70">
-                      {art.book?.title ? (
-                        <span className="line-clamp-1 max-w-xs">{art.book.title}</span>
-                      ) : (
-                        <span className="text-foreground/40 italic">Không gắn sách</span>
-                      )}
                     </td>
 
                     <td className="py-3 px-4 text-foreground/80">
