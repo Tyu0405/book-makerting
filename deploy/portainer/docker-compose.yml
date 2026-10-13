@@ -1,0 +1,44 @@
+# Portainer — web UI để quản lý container, chạy trên CHÍNH máy này.
+#
+# Vì sao cần: giao diện Docker Desktop KHÔNG quản lý được engine từ xa (nó chỉ
+# nói chuyện với engine trên máy bạn). Portainer là web UI chạy trên server.
+#
+# ⚠️ ĐỌC TRƯỚC KHI DÙNG
+# Container này mount /var/run/docker.sock, nghĩa là nó TƯƠNG ĐƯƠNG QUYỀN ROOT
+# trên host: ai vào được Portainer có thể chạy container với -v /:/host
+# --privileged và chiếm cả máy. Vì vậy:
+#   1. Bind CHỈ vào IP Tailscale (biến PORTAINER_BIND_IP), KHÔNG dùng 0.0.0.0
+#   2. Không bao giờ thêm rule mở cổng 9443 trong AWS Security Group
+#   3. Đặt mật khẩu admin mạnh ngay lần đăng nhập đầu
+# Mặc định của biến là 127.0.0.1 — nếu quên đặt, nó chỉ nghe ở localhost,
+# tức là hỏng theo hướng an toàn.
+#
+# Dùng:
+#   cd deploy/portainer
+#   cp .env.example .env    # rồi điền IP Tailscale của máy này
+#   sudo docker compose up -d
+# Truy cập: https://<IP Tailscale>:9443
+
+name: portainer
+
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "${PORTAINER_BIND_IP:-127.0.0.1}:9443:9443"
+    volumes:
+      # Cần để quản lý container/image/volume của host
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    # Máy chỉ có 3.7G RAM; Portainer không cần nhiều
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  portainer_data:

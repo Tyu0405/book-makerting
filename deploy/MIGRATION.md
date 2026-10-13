@@ -185,7 +185,34 @@ Chạy migration mà không recreate service khác:
 sudo docker compose run --rm migrate
 ```
 
-## 9. Việc còn nợ — nên xử lý trước khi migrate
+## 10. Portainer (tuỳ chọn) — web UI quản lý container
+
+Giao diện Docker Desktop **không** quản lý được engine từ xa, nên nếu muốn GUI thì
+dùng Portainer chạy trên chính server.
+
+```bash
+cd deploy/portainer
+cp .env.example .env          # PHẢI điền IP Tailscale: tailscale ip -4
+sudo docker compose up -d
+```
+Truy cập `https://<IP Tailscale>:9443` — lần đầu Portainer bắt tạo tài khoản admin.
+
+⚠️ **Portainer mount `/var/run/docker.sock` ⇒ tương đương quyền root trên host.**
+Ai vào được nó có thể chạy `docker run -v /:/host --privileged` và chiếm cả máy.
+Vì vậy ba điều kiện không được vi phạm:
+1. `PORTAINER_BIND_IP` là **IP Tailscale**, không bao giờ `0.0.0.0`
+   (mặc định của biến là `127.0.0.1`, nên quên đặt thì hỏng theo hướng an toàn)
+2. **Không** thêm rule mở cổng 9443 trong AWS Security Group
+3. Mật khẩu admin mạnh
+
+Kiểm tra đã bind đúng (không phải xem log, mà xem socket):
+```bash
+sudo ss -tlnp | grep 9443
+# phải ra:  LISTEN ... 100.68.7.5:9443
+# KHÔNG được ra 0.0.0.0:9443 hay [::]:9443
+```
+
+## 11. Việc còn nợ — nên xử lý trước khi migrate
 
 **Backup DB đang chỉ nằm trên chính máy đó.** Instance role hiện tại (`BookMarketingS3Access`)
 **chỉ có quyền ghi vào `media/*`**, mà `media/` là **public** — nên KHÔNG thể đặt backup
