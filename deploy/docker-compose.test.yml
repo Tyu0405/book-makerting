@@ -1,0 +1,47 @@
+# Override CHỈ dùng để test trên chính máy đang chạy production.
+#
+# Khác biệt so với docker-compose.yml:
+#  - Volume RIÊNG (mssql_data_test): bắt buộc, vì nếu dùng chung `mssql_data` với
+#    container `sqlserver` đang chạy thì HAI tiến trình SQL Server cùng mở một bộ
+#    file dữ liệu => hỏng database.
+#  - Mật khẩu SA riêng, DATABASE_URL riêng (DB test hoàn toàn tách biệt).
+#  - Publish backend/frontend ra 127.0.0.1 cổng lạ để curl được từ host mà không
+#    đụng cổng 3000/5000 đang do PM2 giữ.
+#
+# Chạy:
+#   sudo docker compose -f docker-compose.yml -f deploy/docker-compose.test.yml \
+#        -p bmtest up -d --build
+# Dọn:
+#   sudo docker compose -p bmtest down -v
+
+services:
+  db:
+    # Hạ mạnh so với bản thật: máy chỉ còn ~1.5G RAM và SQL Server production
+    # vẫn đang chạy với limit 2G. Để 1.5G cho cả hai là rủi ro OOM máy thật.
+    mem_limit: 1g
+    environment:
+      MSSQL_SA_PASSWORD: "TestOnlyPassw0rd2026"
+      MSSQL_MEMORY_LIMIT_MB: "768"
+
+  db-init:
+    environment:
+      MSSQL_SA_PASSWORD: "TestOnlyPassw0rd2026"
+
+  migrate:
+    environment:
+      DATABASE_URL: "sqlserver://db:1433;database=BookMarketingDB;user=sa;password=TestOnlyPassw0rd2026;encrypt=true;trustServerCertificate=true"
+
+  backend:
+    environment:
+      DATABASE_URL: "sqlserver://db:1433;database=BookMarketingDB;user=sa;password=TestOnlyPassw0rd2026;encrypt=true;trustServerCertificate=true"
+    # !override thay thế cả danh sách ports thay vì merge thêm
+    ports: !override
+      - "127.0.0.1:15000:5000"
+
+  frontend:
+    ports: !override
+      - "127.0.0.1:13000:3000"
+
+volumes:
+  mssql_data:
+    name: mssql_data_test

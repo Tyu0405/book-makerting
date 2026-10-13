@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Cần cho Docker: build ra .next/standalone (server.js + node_modules tối thiểu)
+  // => image ~200MB thay vì ~1.2GB. Không ảnh hưởng bản chạy bằng PM2.
+  output: 'standalone',
   compress: false,
   poweredByHeader: false,
   images: {
