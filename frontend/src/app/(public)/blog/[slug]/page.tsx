@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { apiGet } from '@/lib/api';
-import { constructMetadata, generateArticleSchema } from '@/lib/seo';
+import { constructMetadata, generateArticleSchema, serializeJsonLd } from '@/lib/seo';
 import { formatDate } from '@/lib/utils';
 import { TableOfContents } from '@/components/blog/TableOfContents';
 import { ChevronLeft, User, Calendar, BookOpen } from 'lucide-react';
@@ -73,7 +73,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-10 text-left">

@@ -11,7 +11,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { apiGet } from '@/lib/api';
-import { constructMetadata, generateBookSchema } from '@/lib/seo';
+import { constructMetadata, generateBookSchema, serializeJsonLd } from '@/lib/seo';
 import { formatVND } from '@/lib/utils';
 import { BookCard, BookCardItem } from '@/components/book/BookCard';
 import { LeadForm } from '@/components/book/LeadForm';
@@ -111,7 +111,7 @@ export default async function BookDetailPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(bookSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(bookSchema) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-16">

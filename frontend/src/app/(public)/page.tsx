@@ -5,6 +5,7 @@ import {
   constructMetadata,
   generateWebSiteSchema,
   generateOrganizationSchema,
+  serializeJsonLd,
 } from '@/lib/seo';
 import { BookCard, BookCardItem } from '@/components/book/BookCard';
 import { BannerCarousel, BannerItem } from '@/components/home/BannerCarousel';
@@ -75,11 +76,11 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationSchema) }}
       />
 
       <div className="space-y-16 md:space-y-20 pb-20">
