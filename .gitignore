@@ -45,3 +45,6 @@ Thumbs.db
 # Local uploads
 /uploads/
 backend/uploads/
+
+# Kilo agent config (local only)
+.kilo/
